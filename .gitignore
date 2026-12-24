@@ -70,6 +70,12 @@ node_modules/
 
 dist/
 
+# Batch folders: commit only the final report or evidence file.
+# Raw agent results, progress files and drafts stay on this computer.
+research/batches/*/*
+!research/batches/*/report.md
+!research/batches/*/evidence.md
+
 # Python bytecode from scripts/
 __pycache__/
 *.py[cod]

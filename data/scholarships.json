@@ -9,10 +9,10 @@
       "en": "$1,000–$60,000; most awards are $1,000–$5,000",
       "es": "De $1,000 a $60,000; la mayoría de los premios son de $1,000 a $5,000"
     },
-    "renewable": null,
+    "renewable": false,
     "deadline": "2026-12-15",
-    "cycle_status": "open",
-    "opens_month": null,
+    "cycle_status": "closed_reopens",
+    "opens_month": 10,
     "categories": [
       "merit",
       "need_based"
@@ -36,28 +36,28 @@
       "citizenship_required": null,
       "interview": null,
       "other": {
-        "en": "Needs a transcript and the first two pages of the most recent IRS Form 1040.",
-        "es": "Se necesita un expediente académico (transcript) y las dos primeras páginas del Formulario 1040 del IRS más reciente (la declaración federal de impuestos)."
+        "en": "Needs a transcript and the first two pages of the most recent IRS Form 1040. You must plan to enroll full-time for the whole 2027–28 academic year.",
+        "es": "Se necesita un expediente académico (transcript) y las dos primeras páginas del Formulario 1040 del IRS más reciente (la declaración federal de impuestos). Debes planear inscribirte de tiempo completo durante todo el año académico 2027–28."
       }
     },
-    "application_language": "en",
+    "application_language": "both",
     "source_url": "https://scholarshipamerica.org/scholarship/burgerking/",
-    "apply_url": "https://burgerking.scholarsapply.org",
+    "apply_url": null,
     "summary": {
       "en": "For Class of 2027 seniors living in the US with a GPA of 2.0 or higher. Awards range from $1,000 to $60,000, with most between $1,000 and $5,000. Selection weighs GPA, work experience, extracurriculars, financial need and community service.",
       "es": "Para estudiantes de último año (12.º grado) de la generación 2027 que viven en EE. UU. y tienen un promedio (GPA) de 2.0 o más. Los premios van de $1,000 a $60,000, y la mayoría son de entre $1,000 y $5,000. En la selección se toman en cuenta el promedio, la experiencia laboral, las actividades extracurriculares, la necesidad económica y el servicio comunitario."
     },
     "notes": {
-      "en": "Deadline is 11:59 PM CT on Dec 15, 2026. Only the first 30,000 community applications are reviewed. Run by Scholarship America.",
-      "es": "La fecha límite es el 15 de diciembre de 2026 a las 11:59 p. m., hora del centro (CT). Solo se revisan las primeras 30,000 aplicaciones comunitarias (community applications). La administra Scholarship America."
+      "en": "The $60,000 awards require U.S. or Canadian citizenship and a GPA of 3.5 or higher. Only the first 30,000 community applications are reviewed. Run by Scholarship America.",
+      "es": "Los premios de $60,000 requieren ciudadanía de EE. UU. o de Canadá y un promedio (GPA) de 3.5 o más. Solo se revisan las primeras 30,000 aplicaciones comunitarias (community applications). Scholarship America administra la beca."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-09"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "regions-riding-forward-q4-2026",
     "name": "Regions Riding Forward Scholarship Contest",
-    "sponsor": "Regions",
+    "sponsor": "Regions Bank",
     "amount_min": 8000,
     "amount_max": 8000,
     "amount_display": {
@@ -67,11 +67,14 @@
     "renewable": null,
     "deadline": "2026-12-31",
     "cycle_status": "open",
-    "opens_month": null,
+    "opens_month": 10,
     "categories": [
       "merit"
     ],
-    "grade_levels": [],
+    "grade_levels": [
+      "hs_senior",
+      "college"
+    ],
     "residency": "national",
     "districts": [],
     "schools": [],
@@ -81,30 +84,30 @@
     "fields_of_study": [],
     "demographics": [],
     "requirements": {
-      "essay_required": true,
+      "essay_required": null,
       "recs_needed": null,
       "fafsa_required": null,
       "accepts_tasfa": null,
       "citizenship_required": null,
       "interview": null,
       "other": {
-        "en": "",
-        "es": ""
+        "en": "Submit a written essay (500 words or less) or a video (3 minutes or less). If you are a minor, a parent or guardian must also sign the application electronically.",
+        "es": "Envía un ensayo escrito (500 palabras o menos) o un video (3 minutos o menos). Si eres menor de edad, tu madre, padre o tutor legal también debe firmar la aplicación electrónicamente."
       }
     },
     "application_language": "en",
     "source_url": "https://www.regions.com/about-regions/inclusion-belonging-impact/supporting-communities/essay-contest-scholarship",
     "apply_url": null,
     "summary": {
-      "en": "Quarterly essay contest. Open to legal U.S. residents of an eligible state (Texas is one), age 16 or older, with a cumulative GPA of 2.0 or higher. You need at least one year (or 18 semester hours) left before your undergraduate graduation; if you are not in college yet, you must start your freshman year by the 2027–28 school year.",
-      "es": "Concurso trimestral de ensayos. Abierto a residentes legales de EE. UU. que viven en un estado elegible (Texas es uno), de 16 años o más, con un promedio (GPA) acumulado de 2.0 o más. Te debe faltar por lo menos un año (o 18 horas semestrales) para graduarte de tu carrera universitaria (undergraduate); si todavía no estás en la universidad, debes empezar tu primer año a más tardar en el año escolar 2027–28."
+      "en": "Quarterly essay or video contest. Open to legal U.S. residents of an eligible state (Texas is one), age 16 or older, with a cumulative GPA of 2.0 or higher. You need at least one year (or 18 semester hours) left before your undergraduate graduation; if you are not in college yet, you must start your freshman year by the 2027–28 school year.",
+      "es": "Concurso trimestral de ensayo o video. Abierto a residentes legales de EE. UU. que viven en un estado elegible (Texas es uno), de 16 años o más, con un promedio (GPA) acumulado de 2.0 o más. Te debe faltar por lo menos un año (o 18 créditos universitarios, semester hours) para graduarte de tu carrera universitaria (undergraduate); si todavía no estás en la universidad, debes empezar tu primer año a más tardar en el año escolar 2027–28."
     },
     "notes": {
       "en": "This is the Q-4 contest: it opened Oct 1 and closes Dec 31, 2026 at 11:59:59 PM CT. The contest chart only covers 2026, so 2027 quarters are unconfirmed.",
       "es": "Este es el concurso del cuarto trimestre (Q-4): abrió el 1 de octubre y cierra el 31 de diciembre de 2026 a las 11:59:59 p. m., hora del centro (CT). La tabla del concurso solo cubre 2026, así que los trimestres de 2027 no están confirmados."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-09"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "taco-bell-live-mas-2027",
@@ -119,11 +122,14 @@
     "renewable": true,
     "deadline": "2027-01-05",
     "cycle_status": "open",
-    "opens_month": null,
+    "opens_month": 10,
     "categories": [
       "merit"
     ],
-    "grade_levels": [],
+    "grade_levels": [
+      "hs_senior",
+      "college"
+    ],
     "residency": "national",
     "districts": [],
     "schools": [],
@@ -138,44 +144,44 @@
     "demographics": [],
     "requirements": {
       "essay_required": null,
-      "recs_needed": null,
-      "fafsa_required": null,
+      "recs_needed": 0,
+      "fafsa_required": false,
       "accepts_tasfa": null,
       "citizenship_required": null,
       "interview": null,
       "other": {
-        "en": "Submit a two-minute video or a 250–500-word essay. No GPA, test scores or résumé needed.",
-        "es": "Envía un video de dos minutos o un ensayo de 250 a 500 palabras. No se necesita promedio (GPA), resultados de los exámenes ni currículum."
+        "en": "Submit a video of 30 seconds to 2 minutes or a 250–500-word essay. No GPA, test scores, transcripts or recommendation letters needed.",
+        "es": "Envía un video de 30 segundos a 2 minutos o un ensayo de 250 a 500 palabras. No se piden promedio (GPA), resultados de exámenes, expediente académico (transcript) ni cartas de recomendación."
       }
     },
     "application_language": "en",
     "source_url": "https://tacobellfoundation.org/live-mas-scholarship/",
     "apply_url": null,
     "summary": {
-      "en": "For ages 16–26 who are on track for a diploma or GED, or enrolled in a two-year, four-year, vocational or trade program. Awards are $5,000, $10,000 or $25,000, renewable up to 3 times. Apply with a two-minute video or a 250–500-word essay; no GPA, test scores or résumé are needed.",
-      "es": "Para jóvenes de 16 a 26 años que van en camino a obtener su diploma o GED (el equivalente al diploma de preparatoria), o que están inscritos en un programa de dos años, de cuatro años, vocacional o técnico. Los premios son de $5,000, $10,000 o $25,000, renovables hasta 3 veces. Aplica con un video de dos minutos o un ensayo de 250 a 500 palabras; no se necesita promedio (GPA), resultados de los exámenes ni currículum."
+      "en": "For ages 16–26 who are on track for a diploma or GED, or enrolled in a two-year, four-year, vocational or trade program. Awards are $5,000, $10,000 or $25,000, renewable up to 3 times. Apply with a video of 30 seconds to 2 minutes or a 250–500-word essay; no GPA, test scores, transcripts or recommendation letters are needed.",
+      "es": "Para jóvenes de 16 a 26 años que van en camino a obtener su diploma o GED (el equivalente al diploma de preparatoria), o que están inscritos en un programa de dos años, de cuatro años, vocacional o técnico. Los premios son de $5,000, $10,000 o $25,000, renovables hasta 3 veces. Aplica con un video de 30 segundos a 2 minutos o un ensayo de 250 a 500 palabras; no se piden promedio (GPA), resultados de exámenes, expediente académico (transcript) ni cartas de recomendación."
     },
     "notes": {
-      "en": "Open to legal residents of the 50 states or D.C., or dependent children of an active-duty U.S. service member.",
-      "es": "Abierto a residentes legales de los 50 estados o de D.C., o a hijos e hijas dependientes de un miembro en servicio activo de las Fuerzas Armadas de EE. UU."
+      "en": "Applications close at 5 PM PST on Jan 5, 2027. Open to legal residents of the 50 states or D.C., or dependent children of an active-duty U.S. service member. If you are a minor in your state, you must submit written permission from a parent or guardian.",
+      "es": "Las aplicaciones cierran el 5 de enero de 2027 a las 5 p. m., hora del Pacífico (PST). Abierto a residentes legales de los 50 estados o de D.C., o a hijos e hijas dependientes de un militar en servicio activo de las Fuerzas Armadas de EE. UU. Si eres menor de edad en tu estado, debes enviar un permiso por escrito de tu madre, padre o tutor legal."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-09"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "amazon-future-engineer-2027",
     "name": "Amazon Future Engineer Scholarship",
     "sponsor": "Amazon",
-    "amount_min": 10000,
+    "amount_min": null,
     "amount_max": 40000,
     "amount_display": {
-      "en": "$10,000 per year, up to $40,000 total",
-      "es": "$10,000 por año, hasta $40,000 en total"
+      "en": "Up to $10,000 per year, up to $40,000 total",
+      "es": "Hasta $10,000 por año, hasta $40,000 en total"
     },
     "renewable": null,
     "deadline": "2027-01-05",
     "cycle_status": "open",
-    "opens_month": null,
+    "opens_month": 11,
     "categories": [
       "need_based",
       "field_specific"
@@ -204,27 +210,27 @@
       "citizenship_required": null,
       "interview": null,
       "other": {
-        "en": "Must be currently enrolled in or have finished a high school or college dual-credit course in computer science or engineering, or opt in to Amazon's assessment instead. Must be authorized to work in the U.S.",
-        "es": "Debes estar tomando ahora, o haber terminado, un curso de ciencias de la computación o ingeniería de preparatoria o de crédito dual universitario (dual-credit), o puedes elegir tomar la evaluación de Amazon en su lugar. Debes tener autorización para trabajar en EE. UU."
+        "en": "Must be currently enrolled in or have finished a high school or college dual-credit course in computer science, engineering or robotics, or opt in to Amazon's assessment instead. Must be authorized to work in the U.S. You need your transcripts, your parents' or guardians' most recent 1040 tax forms and proof of the course. Finalists take an assessment for their chosen track.",
+        "es": "Debes estar tomando ahora, o haber terminado, un curso de ciencias de la computación, ingeniería o robótica, de preparatoria o de crédito dual universitario (dual-credit). Si no, puedes elegir tomar la evaluación de Amazon en lugar del curso. Debes tener autorización para trabajar en EE. UU. Necesitas tu expediente académico (transcript), los formularios de impuestos 1040 más recientes de tus padres o tutores y un comprobante del curso. Los finalistas también hacen una evaluación sobre el área (track) que eligieron en su aplicación."
       }
     },
     "application_language": "en",
     "source_url": "https://www.amazonfutureengineer.com/scholarships",
     "apply_url": null,
     "summary": {
-      "en": "For U.S. high school seniors with financial need and a cumulative GPA of 2.3 or higher on a 4.0 scale who plan a bachelor's in computer science, computer engineering, data science, information systems, or electrical, automation, mechanical or industrial engineering, or a related field. $10,000 per year, up to $40,000 total.",
-      "es": "Para estudiantes de último año de preparatoria en EE. UU. con necesidad económica y un promedio (GPA) acumulado de 2.3 o más en una escala de 4.0, que planean estudiar una licenciatura (bachelor's) en ciencias de la computación, ingeniería en computación, ciencia de datos, sistemas de información, o ingeniería eléctrica, de automatización, mecánica o industrial, o en un campo relacionado. $10,000 por año, hasta $40,000 en total."
+      "en": "For U.S. high school seniors with financial need and a cumulative GPA of 2.3 or higher on a 4.0 scale who plan a bachelor's in computer science, computer engineering, data science, information systems, or electrical, automation, mechanical or industrial engineering, or a related field. Up to $10,000 per year, up to $40,000 total.",
+      "es": "Para estudiantes de último año de preparatoria en EE. UU. con necesidad económica y un promedio (GPA) acumulado de 2.3 o más en una escala de 4.0, que planean estudiar una licenciatura (bachelor's) en ciencias de la computación, ingeniería en computación, ciencia de datos, sistemas de información, o ingeniería eléctrica, de automatización, mecánica o industrial, o en un campo relacionado. Hasta $10,000 por año, hasta $40,000 en total."
     },
     "notes": {
-      "en": "",
-      "es": ""
+      "en": "The teacher recommendation is due January 8, 2027.",
+      "es": "La recomendación de un maestro o una maestra se debe entregar a más tardar el 8 de enero de 2027."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-09"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "apia-scholars-general-2027",
-    "name": "APIA Scholars General Scholarship",
+    "name": "APIA Scholarship",
     "sponsor": "APIA Scholars",
     "amount_min": 2500,
     "amount_max": 20000,
@@ -235,12 +241,15 @@
     "renewable": null,
     "deadline": "2027-01-15",
     "cycle_status": "open",
-    "opens_month": null,
+    "opens_month": 11,
     "categories": [
       "need_based",
       "first_gen"
     ],
-    "grade_levels": [],
+    "grade_levels": [
+      "hs_senior",
+      "college"
+    ],
     "residency": "national",
     "districts": [],
     "schools": [],
@@ -253,30 +262,30 @@
     "fields_of_study": [],
     "demographics": [],
     "requirements": {
-      "essay_required": null,
-      "recs_needed": null,
+      "essay_required": true,
+      "recs_needed": 0,
       "fafsa_required": null,
       "accepts_tasfa": null,
       "citizenship_required": null,
       "interview": null,
       "other": {
         "en": "High financial need. Citizen, national or legal permanent resident of the U.S., Marshall Islands, FSM or Palau.",
-        "es": "Alta necesidad económica. Ciudadano, nacional o residente permanente legal de EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos."
+        "es": "Alta necesidad económica. Ciudadano, nacional (national) o residente permanente legal de alguno de estos lugares: EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos."
       }
     },
     "application_language": "en",
     "source_url": "https://apiascholars.org/scholarships/",
     "apply_url": null,
     "summary": {
-      "en": "Open to all undergraduate students at U.S.-accredited colleges, with a focus on students at or below the poverty line and first-generation college students. Requires high financial need. You must be enrolling as an undergraduate (associate or bachelor's) and be a citizen, national or legal permanent resident of the U.S., Marshall Islands, FSM or Palau.",
-      "es": "Abierta a todos los estudiantes de pregrado (undergraduate) en universidades con acreditación de EE. UU., con enfoque en estudiantes que están en la línea de pobreza o por debajo de ella y en estudiantes de primera generación en la universidad. Requiere una alta necesidad económica. Debes estar inscribiéndote como estudiante de pregrado (grado asociado o licenciatura) y ser ciudadano, nacional o residente permanente legal de EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos."
+      "en": "Open to all undergraduate students at U.S.-accredited colleges, with a focus on students at or below the poverty line and first-generation college students. Requires high financial need. You must be enrolling or already enrolled as an undergraduate (associate or bachelor's) and be a citizen, national or legal permanent resident of the U.S., Marshall Islands, FSM or Palau.",
+      "es": "Abierta a todos los estudiantes de pregrado (undergraduate) en universidades con acreditación de EE. UU., con enfoque en estudiantes que están en la línea de pobreza o por debajo de ella y en estudiantes de primera generación en la universidad. Requiere una alta necesidad económica. Debes estar en proceso de inscripción o ya estar cursando estudios de pregrado (grado asociado o licenciatura) y ser ciudadano, nacional (national) o residente permanente legal de alguno de estos lugares: EE. UU., las Islas Marshall, los Estados Federados de Micronesia (FSM) o Palaos."
     },
     "notes": {
       "en": "",
       "es": ""
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-09"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "utep-future-miner-2027",
@@ -441,17 +450,17 @@
   {
     "id": "hagan-scholarship-2027",
     "name": "Hagan Scholarship",
-    "sponsor": "Hagan Scholarships",
+    "sponsor": "Hagan Scholarship Foundation",
     "amount_min": null,
-    "amount_max": null,
+    "amount_max": 60000,
     "amount_display": {
-      "en": "",
-      "es": ""
+      "en": "Up to $7,500 per semester, up to $60,000 total",
+      "es": "Hasta $7,500 por semestre, hasta $60,000 en total"
     },
-    "renewable": null,
-    "deadline": "2026-12-01",
-    "cycle_status": "open",
-    "opens_month": null,
+    "renewable": true,
+    "deadline": "2027-03-15",
+    "cycle_status": "upcoming",
+    "opens_month": 1,
     "categories": [
       "merit",
       "need_based"
@@ -472,43 +481,44 @@
       "recs_needed": 1,
       "fafsa_required": null,
       "accepts_tasfa": null,
-      "citizenship_required": null,
+      "citizenship_required": false,
       "interview": null,
       "other": {
-        "en": "One unsealed letter of recommendation. Finalists send the first 2 pages of the FAFSA showing the SAI.",
-        "es": "Una carta de recomendación sin sellar. Los finalistas envían las 2 primeras páginas de la FAFSA (la aplicación federal de ayuda financiera para estudiantes) donde aparece el SAI (Student Aid Index, el índice de ayuda estudiantil)."
+        "en": "One unsealed letter of recommendation and your high school transcript. Finalists who are U.S. citizens send the first 2 pages of the FAFSA Summary showing the SAI. Finalists who are not U.S. citizens send a copy of a foreign passport or green card. The official pages differ on whether some non-citizen finalists must also send the FAFSA, so check with the sponsor.",
+        "es": "Necesitas una carta de recomendación que no esté en sobre cerrado (unsealed) y tu expediente académico (transcript) de preparatoria. Los finalistas que son ciudadanos de EE. UU. envían las 2 primeras páginas del resumen de la FAFSA (la aplicación federal de ayuda financiera para estudiantes) donde aparece el SAI (Student Aid Index, el índice de ayuda estudiantil). Los finalistas que no son ciudadanos de EE. UU. envían una copia de su pasaporte extranjero o de su tarjeta de residente permanente (green card). Las páginas oficiales no coinciden en si algunos finalistas que no son ciudadanos también deben enviar la FAFSA, así que confírmalo con la fundación."
       }
     },
     "application_language": "en",
     "source_url": "https://haganscholarships.org/application/",
     "apply_url": null,
     "summary": {
-      "en": "For U.S. high school seniors graduating this year. Household income must not have exceeded $125,000. Cannot be used at a community college, junior college, or online institution. You must work 240 hours from Jan 1 to Sep 1, 2027, and the work must be paid. You must also keep a 4-year graduation schedule.",
-      "es": "Para estudiantes de último año de preparatoria en EE. UU. que se gradúan este año. Los ingresos del hogar no deben haber superado $125,000. No se puede usar en un colegio comunitario (community college), un junior college ni una institución en línea. Debes trabajar 240 horas del 1 de enero al 1 de septiembre de 2027, y el trabajo debe ser pagado. También debes mantener un plan para graduarte en 4 años."
+      "en": "For U.S. high school seniors in the class of 2027. You can apply regardless of citizenship. If you applied in the fall, you can't apply again. Household income for 2025 must not have exceeded $125,000. Home-schooled students and students at online high schools are not eligible. You can use it only at the four-year colleges on the sponsor's list, which includes UTEP; community colleges, junior colleges and online institutions are not eligible. To get the fall semester payment, you must work 240 hours from Jan 1 to Sep 1, 2027, and the work must be paid. You must also keep a 4-year graduation schedule.",
+      "es": "Para estudiantes de último año de preparatoria en EE. UU. de la generación 2027. Puedes aplicar sin importar tu ciudadanía. Si ya aplicaste en la ronda de otoño, no puedes volver a aplicar. Los ingresos del hogar en 2025 no deben haber superado $125,000. Quienes estudian en casa (homeschool) o en una preparatoria en línea no son elegibles. La beca solo se puede usar en las universidades de cuatro años de la lista de la fundación, que incluye a UTEP; los colegios comunitarios (community colleges), los junior colleges y las instituciones en línea no son elegibles. Para recibir el pago del semestre de otoño, debes trabajar 240 horas del 1 de enero al 1 de septiembre de 2027, y el trabajo debe ser pagado. También debes mantener un plan para graduarte en 4 años."
     },
     "notes": {
-      "en": "You must apply for federal and state grants if you are eligible.",
-      "es": "Debes aplicar a las ayudas federales y estatales (grants) si eres elegible."
+      "en": "You can apply only one time. You must apply for federal and state grants if you are eligible. Money for room and board, transportation, personal expenses, Essential Funds (money to buy essential items for the first year) and Study Abroad Awards is only for U.S. citizens and resident aliens for federal tax purposes, including green card holders.",
+      "es": "Solo puedes aplicar una vez. Si cumples los requisitos para recibir ayudas económicas federales y estatales para la universidad (grants), debes solicitarlas. El dinero para alojamiento y comida, transporte, gastos personales, Essential Funds (dinero para comprar artículos esenciales para el primer año) y Study Abroad Awards (estudios en el extranjero) es solo para ciudadanos de EE. UU. y para extranjeros que se consideran residentes para fines de impuestos federales (resident aliens), incluidas las personas con tarjeta de residente permanente (green card)."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-16"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "equitable-excellence-2027",
     "name": "Equitable Excellence Scholarship",
     "sponsor": "Equitable Foundation",
     "amount_min": 5000,
-    "amount_max": 5000,
+    "amount_max": 20000,
     "amount_display": {
-      "en": "$5,000; up to 100 awards. Each recipient's educator of choice also receives a $500 gift card.",
-      "es": "$5,000; hasta 100 premios. El educador o la educadora que elija cada ganador también recibe una tarjeta de regalo de $500."
+      "en": "$5,000 per year, up to $20,000 total; 100 awards. Each recipient's educator of choice also receives a $500 gift card.",
+      "es": "$5,000 por año, hasta $20,000 en total; 100 premios. Cada ganador elige a un educador o una educadora, que recibe una tarjeta de regalo de $500."
     },
     "renewable": true,
     "deadline": "2026-12-22",
-    "cycle_status": "open",
+    "cycle_status": "unknown",
     "opens_month": null,
     "categories": [
-      "merit"
+      "merit",
+      "need_based"
     ],
     "grade_levels": [
       "hs_senior"
@@ -529,23 +539,23 @@
       "citizenship_required": null,
       "interview": null,
       "other": {
-        "en": "",
-        "es": ""
+        "en": "You must show financial need.",
+        "es": "Debes demostrar necesidad económica."
       }
     },
     "application_language": "en",
-    "source_url": "https://www1.equitable.com/foundation/equitable-excellence-scholarship",
+    "source_url": "https://equitable.com/foundation/equitable-excellence-scholarship",
     "apply_url": null,
     "summary": {
-      "en": "For high school seniors at a public school in the U.S., D.C., or Puerto Rico. Private and homeschooled students are not eligible. You must plan to enroll in a 2-year or 4-year college or university. Renewable for up to 3 years or until you earn a bachelor's degree.",
-      "es": "Para estudiantes de último año de una preparatoria pública en EE. UU., D.C. o Puerto Rico. Los estudiantes de escuelas privadas y los que estudian en casa (homeschool) no son elegibles. Debes planear inscribirte en un colegio o universidad de 2 o 4 años. Renovable hasta por 3 años o hasta que obtengas tu licenciatura."
+      "en": "For high school seniors at a public school in the U.S., D.C., or Puerto Rico. You must show financial need and plan to enroll full-time in an accredited 2-year or 4-year college or university. Renewable for up to four years in total.",
+      "es": "Para estudiantes de último año de una preparatoria pública en EE. UU., D.C. o Puerto Rico. Debes demostrar necesidad económica y planear inscribirte de tiempo completo en una universidad o un colegio universitario (college) con acreditación, de 2 o 4 años. Se puede renovar, hasta cuatro años en total."
     },
     "notes": {
       "en": "Employees of Equitable, or anyone associated with Equitable, cannot apply. Also listed at https://scholarshipamerica.org/scholarship/equitableexcellence/",
       "es": "Los empleados de Equitable, o cualquier persona asociada con Equitable, no pueden aplicar. También aparece en https://scholarshipamerica.org/scholarship/equitableexcellence/"
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-16"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "dr-juan-andrade-jr-2027",
@@ -557,14 +567,17 @@
       "en": "$1,000, one-time",
       "es": "$1,000, un solo pago"
     },
-    "renewable": null,
+    "renewable": false,
     "deadline": "2026-12-30",
     "cycle_status": "open",
     "opens_month": null,
     "categories": [
       "need_based"
     ],
-    "grade_levels": [],
+    "grade_levels": [
+      "hs_senior",
+      "college"
+    ],
     "residency": "national",
     "districts": [],
     "schools": [],
@@ -578,7 +591,7 @@
       "recs_needed": 2,
       "fafsa_required": null,
       "accepts_tasfa": null,
-      "citizenship_required": null,
+      "citizenship_required": false,
       "interview": null,
       "other": {
         "en": "2 essay questions. 2 recommendations (1 academic, 1 from a professional or community service setting). Portrait picture, 1-page resume, and unofficial transcript.",
@@ -589,15 +602,15 @@
     "source_url": "https://www.ushli.org/dr-juan-andrade-jr-scholarship-for-young-hispanic-leaders/",
     "apply_url": null,
     "summary": {
-      "en": "For students enrolled or accepted as full-time undergraduates at a four-year or two-year institution, who must be full-time undergraduates by \"fall 27, spring 28\" (page wording). You must demonstrate financial need. Non-U.S. citizens are eligible to apply.",
-      "es": "Para estudiantes inscritos o aceptados como estudiantes de pregrado (undergraduate) de tiempo completo en una institución de cuatro o de dos años, que deben ser estudiantes de pregrado de tiempo completo para \"fall 27, spring 28\" (texto de la página). Debes demostrar necesidad económica. Quienes no son ciudadanos de EE. UU. son elegibles para aplicar."
+      "en": "For students up to age 25 enrolled or accepted as full-time undergraduates at a four-year or two-year institution, who must be full-time undergraduates for the 2027–28 academic year. You must demonstrate financial need. Non-U.S. citizens are eligible to apply.",
+      "es": "Para estudiantes de hasta 25 años, inscritos o aceptados en una institución de cuatro o de dos años como estudiantes de pregrado (undergraduate) de tiempo completo. Debes estudiar el pregrado de tiempo completo durante el año académico 2027–28. Debes demostrar necesidad económica. Quienes no son ciudadanos de EE. UU. también pueden aplicar."
     },
     "notes": {
-      "en": "",
-      "es": ""
+      "en": "Apply early. Your references are emailed only after you submit your application, and their letters are due December 30, 2026, the same day as the application. Applications close at 11:00 PM CT.",
+      "es": "Aplica con tiempo. A las personas que te recomiendan se les envía un correo solo después de que envías tu aplicación, y sus cartas se deben entregar a más tardar el 30 de diciembre de 2026, el mismo día que la aplicación. Las aplicaciones cierran a las 11:00 p. m., hora del centro (CT)."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-17"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "jfk-profile-in-courage-essay-2027",
@@ -630,7 +643,7 @@
       "recs_needed": null,
       "fafsa_required": null,
       "accepts_tasfa": null,
-      "citizenship_required": true,
+      "citizenship_required": null,
       "interview": null,
       "other": {
         "en": "",
@@ -641,15 +654,15 @@
     "source_url": "https://JFKLibrary.org/essaycontest",
     "apply_url": null,
     "summary": {
-      "en": "Open to U.S. citizens in grades 9–12. Write one essay about someone who performed an act of political courage during or after 1917. Only the essay is judged.",
-      "es": "Abierto a ciudadanos de EE. UU. de 9.º a 12.º grado. Escribe un ensayo sobre alguien que realizó un acto de valentía política durante 1917 o después. Solo se califica el ensayo."
+      "en": "Open to U.S. high school students in grades 9–12. Write one essay about someone who performed an act of political courage during or after 1917. Only the essay is judged.",
+      "es": "Abierto a estudiantes de preparatoria de EE. UU. de 9.º a 12.º grado. Escribe un ensayo sobre alguien que realizó un acto de valentía política en 1917 o después. Solo se califica el ensayo."
     },
     "notes": {
       "en": "",
       "es": ""
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-17"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "army-rotc-scholarship-2027",
@@ -658,17 +671,20 @@
     "amount_min": null,
     "amount_max": null,
     "amount_display": {
-      "en": "Tuition covered 100%",
-      "es": "Cubre el 100% de la colegiatura (tuition)"
+      "en": "Full tuition and fees, or room and board, plus $420 a month during the school year and $1,200 a year for books",
+      "es": "Colegiatura (tuition) y cuotas completas, o bien alojamiento y comida; además, $420 al mes durante el año escolar y $1,200 al año para libros"
     },
     "renewable": null,
     "deadline": "2027-01-18",
     "cycle_status": "open",
-    "opens_month": null,
+    "opens_month": 6,
     "categories": [
       "merit"
     ],
-    "grade_levels": [],
+    "grade_levels": [
+      "hs_senior",
+      "college"
+    ],
     "residency": "national",
     "districts": [],
     "schools": [],
@@ -693,15 +709,15 @@
     "source_url": "https://goarmy.com/careers-and-jobs/find-your-path/army-officers/rotc/scholarships",
     "apply_url": null,
     "summary": {
-      "en": "Accepting this scholarship means a future service obligation of 8 years in the Army. For U.S. citizens at least 17 and under 31 years old who have a high school diploma and have taken the SAT or ACT. You must pass the Army physical fitness assessment, then the Army fitness test once your contract is complete. The scholarship can only be used at specific schools; check the official page.",
-      "es": "Aceptar esta beca significa que tendrás una obligación de servicio de 8 años en el Ejército de EE. UU. en el futuro. Para ciudadanos de EE. UU. de por lo menos 17 años y menores de 31 que tengan diploma de preparatoria y hayan tomado el SAT o el ACT (exámenes de admisión universitaria). Debes aprobar la evaluación de aptitud física del Ejército y, después, la prueba de aptitud física del Ejército una vez que tu contrato esté completo. La beca solo se puede usar en escuelas específicas; consulta la página oficial."
+      "en": "Accepting this scholarship means a future service obligation of 8 years in the Army. You must agree to accept a commission as an officer. For U.S. citizens at least 17 and under 31 in the year they become an officer, who have a high school diploma or equivalent and have taken the SAT or ACT. If you apply while in high school, you need an unweighted GPA of 2.5 or higher. You must meet the Army's waist-to-height standards and pass the Army physical fitness assessment, then the Army fitness test once your contract is complete. The scholarship can only be used at specific schools; check the official page.",
+      "es": "Aceptar esta beca significa que tendrás una obligación de servicio de 8 años en el Ejército de EE. UU. en el futuro. Debes comprometerte a aceptar un nombramiento como oficial (commission). Para ciudadanos de EE. UU. que tengan por lo menos 17 años y menos de 31 en el año en que se conviertan en oficiales, y que tengan diploma de preparatoria o su equivalente y hayan tomado el SAT o el ACT (exámenes de admisión universitaria). Si aplicas mientras estás en la preparatoria, necesitas un promedio (GPA) no ponderado (unweighted) de 2.5 o más. Debes cumplir con los estándares del Ejército de proporción entre cintura y estatura y aprobar primero la evaluación de aptitud física del Ejército (Physical Fitness Assessment) y, después, otra prueba de aptitud física (Army Fitness Test) una vez que tu contrato esté completo. La beca solo se puede usar en escuelas específicas; consulta la página oficial."
     },
     "notes": {
-      "en": "Multiple application rounds. The first round has passed. Next round: Jan 18, 2027.",
-      "es": "Hay varias rondas de aplicación. La primera ronda ya pasó. Próxima ronda: 18 de enero de 2027."
+      "en": "Multiple application rounds. The first round has passed. Round 2, the next one, is due Jan 18, 2027. Round 3 is due March 8, 2027. If you are in the high school class of 2027, you must start your application by March 4, 2027.",
+      "es": "Hay varias rondas de aplicación. La primera ronda ya pasó. Fecha límite de la próxima ronda, la segunda: 18 de enero de 2027. Fecha límite de la tercera ronda: 8 de marzo de 2027. Si eres de la generación 2027 de preparatoria, debes empezar tu aplicación a más tardar el 4 de marzo de 2027."
     },
-    "translation_reviewed": true,
-    "last_verified": "2026-11-17"
+    "translation_reviewed": false,
+    "last_verified": "2026-12-23"
   },
   {
     "id": "hispanic-scholarship-consortium-2027",
