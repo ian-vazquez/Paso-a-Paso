@@ -161,7 +161,7 @@ data/
 + programs.json               the Programs tab, with its own schema
 research/
   candidates.json, rejected.md, v1-list.md, review/     kept as the audit trail
-+ batches/batch-5/            from now on: candidates, evidence, progress
++ batches/<batch>/            one folder per batch; only report.md or evidence.md is committed
 scripts/                      validate.py, test_validate.py, check_i18n.py
 src/
   main.js, search.js, render.js, i18n.js, i18n/, styles
@@ -170,7 +170,7 @@ src/
 tests/                        one test file per logic file
 ```
 
-- `data/scholarships.json` stays the single source. Batch folders hold drafts and evidence, not a second copy of the live data.
+- `data/scholarships.json` stays the single source. Batch folders hold drafts and evidence, not a second copy of the live data. Only the final report or evidence file is committed, with every supporting quote and link. Raw agent files, progress files and drafts stay on Ian's computer.
 - Leave the three existing scripts where they are. Moving them means editing all three workflows for no benefit yet. Use `scripts/checks/` and `scripts/build/` once there are more.
 - `npm test` runs in the GitHub checks, so a broken search or filter cannot go live.
 - Create folders only when there is something to put in them.
@@ -190,23 +190,29 @@ tests/                        one test file per logic file
 Settle in the tags task:
 1. Citizenship field: *suggested values are citizens only, citizens or permanent residents, not required, and not stated.*
 2. Which new fields of study and background tags to add? *Suggested: only tags that at least one verified entry uses.*
-3. How should entries show what a page doesn't say? *Ian's preferred answer: `null` means the official page doesn't say, and an empty list means the page says there's no restriction. Lists, `residency` and `application_language` should allow `null`. `cycle_status` keeps `unknown`. Every existing empty list must be re-checked against its official page before it counts as "no restriction."*
+3. How should entries show what a page doesn't say? *Ian's preferred answer: `null` means the official page doesn't say, and an empty list means the page says there's no restriction. Lists, `residency` and `application_language` should allow `null`. `cycle_status` keeps `unknown`. The re-check found six entries marked `en` for `application_language` with no quote behind it: Amazon, APIA, Hagan, Equitable, Dr. Juan Andrade Jr. and Army ROTC. Every existing empty list must be re-checked against its official page before it counts as "no restriction."*
+
+4. Where does a page's exact citizenship rule go? *Left over from the December 23, 2026 re-check:* APIA Scholarship takes citizens, nationals and permanent residents of the U.S., the Marshall Islands, Micronesia and Palau, so its field stays `null` for now. Amazon asks for permission to work in the U.S., not citizenship. JFK mentions citizenship only for students at schools overseas.
+5. When does an entry get `merit` or `need_based`? No page read for Equitable, Regions or Taco Bell uses the word "merit." Taco Bell counts financial need as one factor, not a requirement.
+6. When a page says only "two-year or four-year," do we record `associate` and `bachelor`? This affects Burger King, Hagan and Dr. Juan Andrade Jr. Taco Bell's entry already does.
+7. How do we record a scholarship open to some states but not all? Regions covers 15 states including Texas and is marked `national` for now.
+8. How do we record a long list of allowed colleges? Hagan has 1,317 and Army ROTC has over 1,000. An empty list currently means any college.
 
 Settle in the cards and tabs feature. Nothing from the card rules in `docs/frontend-rules.md` counts as dropped until Ian decides:
 
-4. Do the requirement indicators (essay, recommendations, FAFSA/TASFA, citizenship) stay visible on the card, as `docs/frontend-rules.md` says, or move behind "See details," as section 3 says?
-5. Section 3 doesn't mention the sponsor, the apply button, the cycle-status badge or the "Application in English" note, which `docs/frontend-rules.md` requires. Where does each one go?
-6. One theme, or light and dark? Section 3 says one theme. The live site follows the phone's light or dark setting.
-7. Which fonts? Section 3 says self-hosted, with a bold heading style. The live site uses the phone's own fonts.
-8. One category tag, or a badge for each category? Section 3 says one tag. `docs/frontend-rules.md` says badges.
-9. How long is the summary? Section 3 says one sentence. The README says one to three.
+9. Do the requirement indicators (essay, recommendations, FAFSA/TASFA, citizenship) stay visible on the card, as `docs/frontend-rules.md` says, or move behind "See details," as section 3 says?
+10. Section 3 doesn't mention the sponsor, the apply button, the cycle-status badge or the "Application in English" note, which `docs/frontend-rules.md` requires. Where does each one go?
+11. One theme, or light and dark? Section 3 says one theme. The live site follows the phone's light or dark setting.
+12. Which fonts? Section 3 says self-hosted, with a bold heading style. The live site uses the phone's own fonts.
+13. One category tag, or a badge for each category? Section 3 says one tag. `docs/frontend-rules.md` says badges.
+14. How long is the summary? Section 3 says one sentence. The README says one to three.
 
 Settle in the search and filters feature:
 
-10. Can a shared link carry filters? `docs/frontend-rules.md` allows it, and a normal visit starts with none. Citizenship and TASFA never go in a link.
-11. Section 4 puts unstated facts in a separate "Not stated" group. `docs/frontend-rules.md` has no such group. How does it work for each filter?
-12. `docs/frontend-rules.md` hides `closed_reopens` entries until a toggle is turned on. Section 2 says the tab holds every current scholarship, and section 4 says filters start empty. Does the toggle stay?
-13. Is the citizenship filter called "citizenship not required" or "Doesn't require U.S. citizenship"?
+15. Can a shared link carry filters? `docs/frontend-rules.md` allows it, and a normal visit starts with none. Citizenship and TASFA never go in a link.
+16. Section 4 puts unstated facts in a separate "Not stated" group. `docs/frontend-rules.md` has no such group. How does it work for each filter?
+17. `docs/frontend-rules.md` hides `closed_reopens` entries until a toggle is turned on. Section 2 says the tab holds every current scholarship, and section 4 says filters start empty. Does the toggle stay?
+18. Is the citizenship filter called "citizenship not required" or "Doesn't require U.S. citizenship"?
 
 ## 11. AI help
 
