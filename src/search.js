@@ -34,7 +34,7 @@ export function deadlinePassed(entry, today) {
  * Is this entry open to apply to today?
  *
  * An `open` entry whose deadline has passed is treated as closed, even if
- * nobody has updated its cycle_status yet (docs/data-format.md, the "open but
+ * nobody has updated its cycle_status yet (docs/schema.md, the "open but
  * deadline in the past" rule). This is what takes Burger King off the page
  * after Dec 15 with no data change.
  */

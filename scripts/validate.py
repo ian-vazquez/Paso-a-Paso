@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validate data/scholarships.json against the schema in docs/data-format.md.
+Validate data/scholarships.json against the schema in docs/schema.md.
 
 Standard library only. Run it from anywhere:
 
@@ -36,7 +36,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_FILE = REPO_ROOT / "data" / "scholarships.json"
 
-# Warning thresholds (docs/data-format.md).
+# Warning thresholds (docs/schema.md).
 STALE_VERIFICATION_DAYS = 45
 DEADLINE_SOON_DAYS = 14
 

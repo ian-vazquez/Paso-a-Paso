@@ -21,6 +21,8 @@ If this file disagrees with [overview.md](overview.md), overview.md wins. The ex
 
 Name, sponsor, amount display, deadline or cycle-status badge, category badges, key requirement indicators (essay, recs, FAFSA/TASFA, citizenship), summary, an "Application in English" note when `application_language` is `en` and the UI is in Spanish, **source link**, **"Last verified: [date]"**, and an apply button.
 
+Facts we don't have are hidden on cards. There is no "Not listed" row. The one exception is a missing deadline: the card shows "Check the official page for dates."
+
 ## Bilingual rules
 
 - No hardcoded user-facing strings. Every string comes from the i18n files.

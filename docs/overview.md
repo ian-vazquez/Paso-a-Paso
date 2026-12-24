@@ -11,6 +11,8 @@ Help El Paso-area students find scholarships and programs they can really apply 
 
 It should be useful to every high school grade, not only seniors.
 
+Goal: 40 to 60 verified entries. This is never a quota, and a weak entry is never added to reach it.
+
 ## 2. Tabs
 
 | Tab | What it holds | When it appears |
@@ -114,6 +116,9 @@ These are separate features. Keep them separate in the code and on the page.
    - Replace the yes/no `citizenship_required` field, which cannot say "citizens only."
    - Add a minimum SAT field, and freshman and sophomore grade levels.
    - Lock the tag list, then fill in tags on existing entries from their official pages. Most are empty today.
+   - Make `scripts/check_i18n.py` fail when a tag has no label in either language file.
+   - Make `scripts/validate.py` reject a bare `https://`, `NaN` as a number, and an `id` that ends in a line break.
+   - Fix the README field notes that give `null` or an empty list a different meaning, once open question 3 in section 10 is settled.
 2. **Cards and tab layout.**
 3. **Search and filters.**
 4. **Quiz and Recommended.** No account.
@@ -129,6 +134,9 @@ Adding scholarships and programs runs alongside this in batches, once tags are l
 - Each feature follows Ian's process: diagnosis note, spec, prompt, checkpoints, checks, sample review.
 - New features stop after each step. Data batches stop once per batch.
 - Ian does all git writes.
+- **How to user test:** 2 or 3 students outside Ian's usual circle, ideally need-based seekers, plus a Spanish reader, ideally a parent. Watch them without explaining the site.
+- **Before a major launch:** an accessibility and speed check, and a short phone test list from Claude.
+- **Code freeze:** only bug fixes right before a workshop.
 
 ## 9. Directory
 
@@ -140,14 +148,14 @@ README.md
 + .claude/commands/           repeatable prompts, such as add-batch and recheck
 + docs/
 +   overview.md               this file
-+   data-format.md            schema and allowed values, moved out of CLAUDE.md
++   schema.md                 every field, allowed values and validation rules
++   evidence-rule.md          how facts are sourced, and the review file format
 +   frontend-rules.md         cards, language, accessibility
 +   decisions.md              decisions already made
 +   features/
 +     <feature>/              one folder per feature, made when it starts
 +       diagnosis.md          what's needed, why, files touched, how we know it's done
 +       spec.md               exact behavior, rules and edge cases
-+   archive/phases-2026.md    the old phase plan
 data/
   scholarships.json           the live data, edited directly
 + programs.json               the Programs tab, with its own schema
@@ -182,22 +190,23 @@ tests/                        one test file per logic file
 Settle in the tags task:
 1. Citizenship field: *suggested values are citizens only, citizens or permanent residents, not required, and not stated.*
 2. Which new fields of study and background tags to add? *Suggested: only tags that at least one verified entry uses.*
+3. How should entries show what a page doesn't say? *Ian's preferred answer: `null` means the official page doesn't say, and an empty list means the page says there's no restriction. Lists, `residency` and `application_language` should allow `null`. `cycle_status` keeps `unknown`. Every existing empty list must be re-checked against its official page before it counts as "no restriction."*
 
 Settle in the cards and tabs feature. Nothing from the card rules in `docs/frontend-rules.md` counts as dropped until Ian decides:
 
-3. Do the requirement indicators (essay, recommendations, FAFSA/TASFA, citizenship) stay visible on the card, as `docs/frontend-rules.md` says, or move behind "See details," as section 3 says?
-4. Section 3 doesn't mention the sponsor, the apply button, the cycle-status badge or the "Application in English" note, which `docs/frontend-rules.md` requires. Where does each one go?
-5. One theme, or light and dark? Section 3 says one theme. The live site follows the phone's light or dark setting.
-6. Which fonts? Section 3 says self-hosted, with a bold heading style. The live site uses the phone's own fonts.
-7. One category tag, or a badge for each category? Section 3 says one tag. `docs/frontend-rules.md` says badges.
-8. How long is the summary? Section 3 says one sentence. The README says one to three.
+4. Do the requirement indicators (essay, recommendations, FAFSA/TASFA, citizenship) stay visible on the card, as `docs/frontend-rules.md` says, or move behind "See details," as section 3 says?
+5. Section 3 doesn't mention the sponsor, the apply button, the cycle-status badge or the "Application in English" note, which `docs/frontend-rules.md` requires. Where does each one go?
+6. One theme, or light and dark? Section 3 says one theme. The live site follows the phone's light or dark setting.
+7. Which fonts? Section 3 says self-hosted, with a bold heading style. The live site uses the phone's own fonts.
+8. One category tag, or a badge for each category? Section 3 says one tag. `docs/frontend-rules.md` says badges.
+9. How long is the summary? Section 3 says one sentence. The README says one to three.
 
 Settle in the search and filters feature:
 
-9. Can a shared link carry filters? `docs/frontend-rules.md` allows it, and a normal visit starts with none. Citizenship and TASFA never go in a link.
-10. Section 4 puts unstated facts in a separate "Not stated" group. `docs/frontend-rules.md` has no such group. How does it work for each filter?
-11. `docs/frontend-rules.md` hides `closed_reopens` entries until a toggle is turned on. Section 2 says the tab holds every current scholarship, and section 4 says filters start empty. Does the toggle stay?
-12. Is the citizenship filter called "citizenship not required" or "Doesn't require U.S. citizenship"?
+10. Can a shared link carry filters? `docs/frontend-rules.md` allows it, and a normal visit starts with none. Citizenship and TASFA never go in a link.
+11. Section 4 puts unstated facts in a separate "Not stated" group. `docs/frontend-rules.md` has no such group. How does it work for each filter?
+12. `docs/frontend-rules.md` hides `closed_reopens` entries until a toggle is turned on. Section 2 says the tab holds every current scholarship, and section 4 says filters start empty. Does the toggle stay?
+13. Is the citizenship filter called "citizenship not required" or "Doesn't require U.S. citizenship"?
 
 ## 11. AI help
 
@@ -211,6 +220,7 @@ Not started. It needs Ian's go-ahead and its own approved spec first. That spec 
 - Use App Check and a rate limit per IP address.
 - Ian upgrades the Firebase plan, sets a hard budget alert, and puts the API key in Secret Manager. Claude never handles the key.
 - Ian writes about 20 test questions with expected answers, including Spanish and mixed-language ones. The AI must pass them before any student sees it.
+- AI help launches as a beta before it opens to everyone.
 
 ## 12. Future plans
 
@@ -219,3 +229,5 @@ Not being built now. Each needs its own approved spec first.
 - Essay help
 - Application tracking
 - Automatic scholarship discovery. It always ends in a batch that Ian approves and never publishes on its own.
+
+Also planned: Share the site with more El Paso-area schools.

@@ -63,10 +63,10 @@ scripts/test_validate.py   tests for the validator
 scripts/check_i18n.py      en/es key parity; CI runs this too
 tests/search.test.js       tests for search.js; CI runs this too
 docs/overview.md           what we're building, and in what order
-docs/data-format.md        the schema, allowed values and Evidence Rule
+docs/schema.md             every field, allowed values and validation rules
+docs/evidence-rule.md      how facts are sourced, and the review file format
 docs/frontend-rules.md     cards, language and accessibility rules
 docs/decisions.md          decisions already made
-docs/archive/              old plans, kept as records
 research/                  evidence and candidates, kept as records
 design-archive/            old designs, not built or deployed
 .claude/commands/          repeatable prompts, such as /recheck
@@ -147,13 +147,12 @@ Add an object to the array in `data/scholarships.json`:
 
 > **Unknown is `null`. Never a guess.**
 
-A `null` shows on the site as "Not listed — check source" / "No especificado —
-consulta la fuente". That is honest and useful. A guessed deadline can cost a
+A fact we don't have is hidden on the card. A guessed deadline can cost a
 student a scholarship. If the page is vague, leave the structured field `null`
 and explain what it actually says in `notes`.
 
-`""` (empty string) is the "unknown" value for the bilingual text blocks;
-`null` is for everything else.
+Not every field accepts `null`. `docs/schema.md` lists which ones do, and what the
+others use instead.
 
 ### 4. Field notes
 
@@ -184,9 +183,10 @@ and explain what it actually says in `notes`.
 Adding a tag that is not in the `fields_of_study` or `demographics` lists needs
 approval first, because the filters and a later AI help feature both read them.
 The lists live in `scripts/validate.py`, so a new tag shows up in a diff. A new
-tag also needs a label in **both** `en.json` and `es.json`, or `check_i18n.py`
-fails the build — which is the point: an unlabelled tag would render as a raw
-`snake_case` string on a card.
+tag also needs a label in **both** `en.json` and `es.json`, because an unlabelled
+tag would render as a raw `snake_case` string on a card. `check_i18n.py` fails the
+build if a label is in only one of the two files. It doesn't catch a tag with no
+label in either one, so check that by hand.
 
 ### 5. Validate before committing
 

@@ -11,7 +11,7 @@ Paso a Paso is a free, public, bilingual (English/Spanish) site that helps El Pa
 1. `CLAUDE.md` for how to work.
 2. `docs/overview.md` for what we're building.
 3. `docs/features/<feature>/spec.md` for one feature.
-4. `docs/data-format.md`, `docs/frontend-rules.md` and `docs/decisions.md` for the details.
+4. `docs/schema.md`, `docs/evidence-rule.md`, `docs/frontend-rules.md` and `docs/decisions.md` for the details.
 
 If two of these conflict, or Ian's chat request conflicts with one of them, stop and ask which wins. Don't pick one yourself.
 
@@ -48,7 +48,7 @@ If two of these conflict, or Ian's chat request conflicts with one of them, stop
 
 ## Data
 
-- Facts come only from the sponsor's official pages. Follow the Evidence Rule in [docs/data-format.md](docs/data-format.md). Anything not stated stays `null`.
+- Facts come only from the sponsor's official pages. Follow the Evidence Rule in [docs/evidence-rule.md](docs/evidence-rule.md). Anything not stated stays `null`.
 - Never invent data, fill a gap with a plausible guess, or use general knowledge or memory as a source.
 - Never change data to make a check pass.
 - If an entry looks wrong (dead link, odd date), tell Ian. Don't fix it yourself.
@@ -130,9 +130,8 @@ data/scholarships.json  the one live data file, edited directly
 scripts/                validate.py, test_validate.py, check_i18n.py
 tests/                  search.test.js
 public/                 icons
-docs/                   whole-site files: overview, data-format, frontend-rules, decisions
+docs/                   whole-site files: overview, schema, evidence-rule, frontend-rules, decisions
 docs/features/<feature>/  diagnosis.md and spec.md together, made when that feature starts
-docs/archive/           old plans
 research/               evidence and candidates, kept as records
 design-archive/         old designs, not built
 .github/workflows/      checks on every push, preview on a PR, deploy on merge to main

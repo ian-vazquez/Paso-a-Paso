@@ -6,7 +6,7 @@
 2. **Custom domain, or the default Firebase URL for v1?** Default Firebase URL for now.
 3. **Unreviewed Spanish summaries:** ~~fall back to English~~ **Changed Nov 27, 2026:** show the unreviewed Spanish with a "Traducción en revisión — ¿ves un error? Avísanos" note linking to the feedback form. English fallback only when there is no Spanish text. Reflected in [frontend-rules.md](frontend-rules.md).
 4. **Who is the Spanish reviewer?** Ian.
-5. **Approve the starter tags for `fields_of_study` and `demographics`** — approved as listed in [data-format.md](data-format.md), with `military_connected` added to `demographics`.
+5. **Approve the starter tags for `fields_of_study` and `demographics`** — approved as listed in [schema.md](schema.md), with `military_connected` added to `demographics`.
 6. **Site name:** Paso a Paso.
 7. **Workshop year:** 2026.
 8. **Custom domain or a second Hosting site?** Default Firebase URL. (Answered after Checkpoint 1.)
