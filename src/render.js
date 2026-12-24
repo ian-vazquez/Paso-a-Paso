@@ -3,7 +3,7 @@
  *
  * Everything that touches the document lives here so search.js can stay pure.
  *
- * Rules this file has to honor (CLAUDE.md section 5, plus Ian's v1 decisions):
+ * Rules this file has to honor (docs/frontend-rules.md, plus Ian's v1 decisions):
  *   - Every user-facing string comes from t(); no literals in here.
  *   - A null field is not shown at all (v1 decision): no "Not listed" rows,
  *     only facts we actually have.

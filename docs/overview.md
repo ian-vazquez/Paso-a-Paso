@@ -1,6 +1,6 @@
 # Paso a Paso: Overview Spec
 
-Status: DRAFT, 2026-12-23. Ian approves this before any feature spec is written.
+Status: APPROVED by Ian, December 23, 2026.
 Location in the repo: `docs/overview.md`
 
 This file holds only what is true across the whole site. Each feature gets its own folder, `docs/features/<feature>/`, with its diagnosis note and spec together. If a feature spec disagrees with this file, stop and ask Ian.
@@ -27,8 +27,8 @@ It should be useful to every high school grade, not only seniors.
 
 Every card has the same shape, so a list can be scanned quickly.
 
-- **Always visible:** category tag, name, deadline, award (or cost and pay, for programs), who it's for, a one-sentence summary, official link.
-- **Behind "See details":** requirements, longer notes, last verified date.
+- **Always visible:** category tag, name, deadline, award (or cost and pay, for programs), who it's for, a one-sentence summary, official link, last verified date.
+- **Behind "See details":** requirements, longer notes.
 - Keep the orange deadline bar.
 
 ### Look and feel
@@ -60,7 +60,7 @@ The cards and tabs feature starts with two or three mockups for Ian to choose fr
 These are separate features. Keep them separate in the code and on the page.
 
 ### Search and filters
-- They start empty on every visit. Quiz answers never set them.
+- A normal visit starts with no filters. Quiz answers never set them.
 - Only the student turns a filter on or off.
 - Active filters are always visible, with a "Clear all" button and a live result count.
 
@@ -81,24 +81,25 @@ These are separate features. Keep them separate in the code and on the page.
 ### When a page doesn't state something
 - `null` means the official page doesn't say. `false` means the page explicitly says no.
 - A filter must not treat `null` as a yes or a no. Show those entries in a separate "Not stated, check the official page" group.
-- Exception: an entry with no stated minimum GPA stays in the normal results of the GPA filter, as `CLAUDE.md` section 5 already says.
+- Exception: an entry with no stated minimum GPA stays in the normal results of the GPA filter, as `docs/frontend-rules.md` already says.
 
 ## 5. Data rules
 
-- Every fact comes from the official page, with its URL recorded. Aggregators are only for finding names.
+- Every fact comes from the official page, with its URL recorded. Aggregators are only for finding names, never for facts.
 - Missing information stays `null` and goes on a review list. Never guess.
 - For each new or changed field, record the exact words from the official page so Ian can check it quickly.
 - Claude re-checks entries against the official pages and reports discrepancies. Ian reviews those and approves the report.
 - Only Ian decides an entry is verified. Claude writes a `last_verified` date only after he approves and gives the date.
 - The validator must pass before anything merges.
-- Spanish uses tú. Ian reviews any Spanish that Claude is unsure of.
+- Spanish uses tú. Fresh agents check it, as the Spanish section of `CLAUDE.md` describes, and Ian sees only the problems and mismatches.
 
 ## 6. Privacy rules
 
 - Now: no accounts, no tracking, and nothing about a student leaves their device.
+- A future feature that sends anything, such as AI help or accounts, needs its own approved spec that lists exactly what is sent, and must tell the student before sending it.
 - Quiz answers and saved entries stay in the browser on that device, with a clear "Erase my answers" button, because students share computers.
 - `CLAUDE.md` allows on-device storage for the language choice now, and for quiz answers and saved entries once those specs are approved. The site's trust line must be updated in both languages when that ships.
-- Accounts would need a separate change to `CLAUDE.md`, made by Ian on purpose.
+- Accounts need both an approved spec and a change to `CLAUDE.md` that Ian makes.
 
 ### If accounts are added later
 - The site must fully work without one.
@@ -118,8 +119,8 @@ These are separate features. Keep them separate in the code and on the page.
 4. **Quiz and Recommended.** No account.
 5. **My List.** No account.
 6. **Programs.** Goes live once about 10 entries are verified.
-7. **Accounts.** Only if Ian decides to add them.
-8. **AI help.** It may explain or answer questions. It never decides eligibility.
+7. **Accounts.** Only if Ian decides to add them. See section 6.
+8. **AI help.** It may explain or answer questions. It never decides eligibility. See section 11.
 
 Adding scholarships and programs runs alongside this in batches, once tags are locked.
 
@@ -176,6 +177,45 @@ tests/                        one test file per logic file
 - `data/scholarships.json` stays the one live file.
 - Claude does re-checks. Ian reviews discrepancies.
 
-### Still open (settle in the tags task)
+### Still open
+
+Settle in the tags task:
 1. Citizenship field: *suggested values are citizens only, citizens or permanent residents, not required, and not stated.*
 2. Which new fields of study and background tags to add? *Suggested: only tags that at least one verified entry uses.*
+
+Settle in the cards and tabs feature. Nothing from the card rules in `docs/frontend-rules.md` counts as dropped until Ian decides:
+
+3. Do the requirement indicators (essay, recommendations, FAFSA/TASFA, citizenship) stay visible on the card, as `docs/frontend-rules.md` says, or move behind "See details," as section 3 says?
+4. Section 3 doesn't mention the sponsor, the apply button, the cycle-status badge or the "Application in English" note, which `docs/frontend-rules.md` requires. Where does each one go?
+5. One theme, or light and dark? Section 3 says one theme. The live site follows the phone's light or dark setting.
+6. Which fonts? Section 3 says self-hosted, with a bold heading style. The live site uses the phone's own fonts.
+7. One category tag, or a badge for each category? Section 3 says one tag. `docs/frontend-rules.md` says badges.
+8. How long is the summary? Section 3 says one sentence. The README says one to three.
+
+Settle in the search and filters feature:
+
+9. Can a shared link carry filters? `docs/frontend-rules.md` allows it, and a normal visit starts with none. Citizenship and TASFA never go in a link.
+10. Section 4 puts unstated facts in a separate "Not stated" group. `docs/frontend-rules.md` has no such group. How does it work for each filter?
+11. `docs/frontend-rules.md` hides `closed_reopens` entries until a toggle is turned on. Section 2 says the tab holds every current scholarship, and section 4 says filters start empty. Does the toggle stay?
+12. Is the citizenship filter called "citizenship not required" or "Doesn't require U.S. citizenship"?
+
+## 11. AI help
+
+Not started. It needs Ian's go-ahead and its own approved spec first. That spec must follow the rules below plus every other rule in `CLAUDE.md` and this file: privacy, data, Spanish and checks.
+
+- Narrow the list to about 15 entries first, using the same logic as `src/search.js`. The AI sees only those entries.
+- It recommends only from those entries and cites each one's `source_url`.
+- It answers in the student's language and says plainly when nothing fits.
+- It never decides eligibility.
+- Never log the text of a question.
+- Use App Check and a rate limit per IP address.
+- Ian upgrades the Firebase plan, sets a hard budget alert, and puts the API key in Secret Manager. Claude never handles the key.
+- Ian writes about 20 test questions with expected answers, including Spanish and mixed-language ones. The AI must pass them before any student sees it.
+
+## 12. Future plans
+
+Not being built now. Each needs its own approved spec first.
+
+- Essay help
+- Application tracking
+- Automatic scholarship discovery. It always ends in a batch that Ian approves and never publishes on its own.

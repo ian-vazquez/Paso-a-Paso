@@ -1,11 +1,11 @@
 /**
  * search.js — deciding which scholarships appear, and in what order.
  *
- * Hard rule (CLAUDE.md section 3): NO DOM code in this file, ever. Everything
+ * Hard rule ("Code style" in CLAUDE.md): NO DOM code in this file, ever. Everything
  * here must be a pure function of its arguments so that:
  *   1. it can be unit tested with plain `node --test`, and
- *   2. the Phase 6 Cloud Function can import the exact same logic to pre-filter
- *      candidates before calling the Claude API.
+ *   2. a later AI help feature can reuse the exact same logic to narrow the
+ *      list first (docs/overview.md, "AI help").
  *
  * v1 (Nov 2026 workshop) has no filters, only two sections: "Open now" and
  * "Opening soon". The filter and sort functions planned for January 2027
@@ -34,7 +34,7 @@ export function deadlinePassed(entry, today) {
  * Is this entry open to apply to today?
  *
  * An `open` entry whose deadline has passed is treated as closed, even if
- * nobody has updated its cycle_status yet (CLAUDE.md section 4, the "open but
+ * nobody has updated its cycle_status yet (docs/data-format.md, the "open but
  * deadline in the past" rule). This is what takes Burger King off the page
  * after Dec 15 with no data change.
  */
