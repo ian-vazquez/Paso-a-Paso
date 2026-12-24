@@ -1,7 +1,7 @@
 {
   "_meta": {
     "translation_reviewed": true,
-    "note": "Drafted by Claude, reviewed and corrected by Ian (Nov 27 2026). Register: tú (CLAUDE.md open decision 9). Keys beginning with _ are ignored by src/i18n.js."
+    "note": "Drafted by Claude, reviewed and corrected by Ian (Nov 27 2026). Register: tú (docs/decisions.md, answer 9). Keys beginning with _ are ignored by src/i18n.js."
   },
   "site": {
     "title": "Becas a las que puedes aplicar",

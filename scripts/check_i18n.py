@@ -2,7 +2,7 @@
 """
 Check that the two i18n files stay in step with each other and with the page.
 
-    python scripts/check_i18n.py
+    python3 scripts/check_i18n.py
 
 Standard library only. Exit 0 if everything lines up, 1 if it does not.
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Validate data/scholarships.json against the schema in CLAUDE.md section 4.
+Validate data/scholarships.json against the schema in docs/schema.md.
 
 Standard library only. Run it from anywhere:
 
-    python scripts/validate.py
-    python scripts/validate.py --file path/to/other.json
-    python scripts/validate.py --today 2026-10-15   # for testing date rules
+    python3 scripts/validate.py
+    python3 scripts/validate.py --file path/to/other.json
+    python3 scripts/validate.py --today 2026-10-15   # for testing date rules
 
 Exit codes:
     0  no errors (warnings may still have been printed)
@@ -36,7 +36,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_FILE = REPO_ROOT / "data" / "scholarships.json"
 
-# Warning thresholds (CLAUDE.md section 4).
+# Warning thresholds (docs/schema.md).
 STALE_VERIFICATION_DAYS = 45
 DEADLINE_SOON_DAYS = 14
 
@@ -48,7 +48,8 @@ COUNTABLE_REQUIREMENT_FIELDS = 6
 MANY_NULL_REQUIREMENTS = 4  # warn at 4 or more of those 6 being null
 
 # ---------------------------------------------------------------------------
-# Allowed values. Changing any of these is a schema change: see CLAUDE.md §7.
+# Allowed values. Changing any of these is a schema change:
+# see "Stop and ask" in CLAUDE.md.
 # ---------------------------------------------------------------------------
 
 CYCLE_STATUS = {"open", "upcoming", "closed_reopens", "rolling", "unknown"}

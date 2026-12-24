@@ -2,7 +2,7 @@
 """
 Tests for scripts/validate.py. Standard library only (unittest).
 
-    python scripts/test_validate.py
+    python3 scripts/test_validate.py
 
 Each test writes a small fixture file to a temp directory and runs validate.py's
 main() against it with an explicit --today, so the date-sensitive rules are

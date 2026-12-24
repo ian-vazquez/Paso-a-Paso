@@ -2,7 +2,7 @@
  * styles.css — plain CSS, no framework, no web font request.
  *
  * Fonts: system stack only. A Google Fonts <link> would be a third-party
- * request, which principle 1 in CLAUDE.md rules out.
+ * request, which the privacy principle in CLAUDE.md rules out.
  * Colors: every text/background pair below meets WCAG AA (4.5:1 for body text,
  * 3:1 for large text and UI borders), in both the light and dark palettes.
  * Layout: mobile-first. The base rules target a 360px phone; wider screens only

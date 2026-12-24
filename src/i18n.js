@@ -1,7 +1,7 @@
 /**
  * i18n.js — the whole translation layer. No library, no dependencies.
  *
- * Design notes (see CLAUDE.md sections 1 and 5):
+ * Design notes (see docs/frontend-rules.md, and the principles in CLAUDE.md):
  *  - The two JSON files are imported, not fetched, so they are bundled into the
  *    page. That means one less network request and no loading flash.
  *  - The ONLY thing written to localStorage anywhere in this project is the
