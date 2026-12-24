@@ -1,11 +1,12 @@
-# Validates the scholarship data on every push and every pull request.
+# Validates the scholarship data and runs the search tests on every push and every pull request.
 #
-# This is the cheap, always-on gate: no Node, no npm, no secrets, nothing that
-# can touch Firebase. It runs the data validator and the validator's own tests.
+# This is the cheap, always-on gate: no secrets, no packages to install, nothing
+# that can touch Firebase. It runs the data validator, the validator's own tests,
+# the English/Spanish check and the search tests.
 # Ubuntu runners ship with Python 3.12, and validate.py is standard library
-# only, so there is nothing to install.
+# only. The search tests need Node but no packages, so there is no `npm ci`.
 #
-# The deploy workflow re-runs these same two commands as its own gate rather
+# The deploy workflow re-runs these same commands as its own gate rather
 # than trusting this one, because a `needs:` cannot reach across workflows.
 
 name: Validate data
@@ -34,3 +35,10 @@ jobs:
 
       - name: Check the English and Spanish files agree
         run: python3 scripts/check_i18n.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run the search tests
+        run: npm test
