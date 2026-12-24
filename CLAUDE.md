@@ -33,6 +33,7 @@ If two of these conflict, or Ian's chat request conflicts with one of them, stop
 
 - If the current branch is `main`, stop and tell Ian before editing anything.
 - Claude never runs `git add`, `commit`, `push`, or anything that changes history or deletes local work.
+  - Exception: in `/recheck` step 1, Claude may delete leftover agent and progress files after Ian approves the exact list.
 - Read-only `status`, `diff` and `log` are fine.
 - End each task with a suggested commit message per sub-feature.
 - Ian creates branches, commits, pushes and merges. Merging to `main` deploys the live site.
@@ -54,6 +55,7 @@ If two of these conflict, or Ian's chat request conflicts with one of them, stop
 - If an entry looks wrong (dead link, odd date), tell Ian. Don't fix it yourself.
 - Only Ian decides an entry is verified. Claude writes a `last_verified` date only after Ian approves that entry's evidence or a re-check report and gives the date in chat.
 - Drafts and their evidence stay in the batch folder until Ian approves them. Only then do they go into `data/scholarships.json`.
+- In `research/batches/`, only each batch's final `report.md` or `evidence.md` is committed. It must hold the quote and link behind every value added or changed, or say that the value rests on Ian's own reading. Git ignores raw agent files, progress files and drafts, so they stay on Ian's computer.
 - Each data batch's checkpoint reports the number of entries per category and per residency. If need-based or first-gen is thin compared with merit, say so.
 - During a re-check, report discrepancies first. Edit entries only after Ian approves.
 
@@ -104,7 +106,7 @@ Claude never:
 
 - Adds analytics, cookies or tracking, or stores user input beyond what "Private" allows
 - Asks Ian to paste a secret into chat, or writes one into any file. Ian creates all accounts, keys and secrets.
-- Pushes or merges to `main`, deletes files, or rewrites git history
+- Pushes or merges to `main`, deletes files (except as allowed under "Git"), or rewrites git history
 - Moves on to the next step without passing the checkpoint
 
 Ian also does the real-user testing, workshops and feedback collection.
@@ -142,4 +144,4 @@ Create a folder only when there is something to put in it.
 
 ## Long tasks
 
-Work in rounds. Keep a progress file in the batch folder, `research/batches/<batch>/`, so the work can stop and resume without redoing anything.
+Work in rounds. Keep a progress file in the batch folder, `research/batches/<batch>/`, so the work can stop and resume without redoing anything. Git ignores it, so it can only be resumed on the same computer.
