@@ -94,14 +94,24 @@ function entryText(entry, field) {
  * Card
  * ------------------------------------------------------------------ */
 
+/**
+ * A list field, safe to loop over. null means the official page doesn't say,
+ * so there is nothing to show, the same as an empty list. Without this, one
+ * null would stop the script and hide every card after it.
+ */
+function listOrEmpty(value) {
+  return value ?? [];
+}
+
 /** "Who it's for": only the structured facts that are known. */
 function whoItsFor(entry) {
+  const institutions = listOrEmpty(entry.eligible_institutions);
   const parts = [
-    ...entry.grade_levels.map((g) => t(`grade_levels.${g}`)),
-    ...entry.degree_types.map((d) => t(`degree_types.${d}`)),
+    ...listOrEmpty(entry.grade_levels).map((g) => t(`grade_levels.${g}`)),
+    ...listOrEmpty(entry.degree_types).map((d) => t(`degree_types.${d}`)),
   ];
-  if (entry.eligible_institutions.length) {
-    parts.push(t('card.institutions', { schools: entry.eligible_institutions.join(', ') }));
+  if (institutions.length) {
+    parts.push(t('card.institutions', { schools: institutions.join(', ') }));
   }
   if (entry.gpa_min != null) parts.push(t('card.gpa_min', { gpa: formatGpa(entry.gpa_min) }));
   return parts.join(' · ');
