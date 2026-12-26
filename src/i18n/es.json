@@ -65,9 +65,17 @@
     "trade_technical": "Programa técnico o vocacional"
   },
   "grade_levels": {
+    "hs_freshman": "Estudiante de 9.º grado (freshman) de preparatoria",
+    "hs_sophomore": "Estudiante de 10.º grado (sophomore) de preparatoria",
     "hs_junior": "Estudiante de 11.º grado (junior) de preparatoria",
     "hs_senior": "Estudiante de 12.º grado (senior) de preparatoria",
     "college": "Estudiante universitario"
+  },
+  "citizenship": {
+    "citizens_only": "Solo para ciudadanos de EE. UU.",
+    "citizens_or_permanent_residents": "Solo para ciudadanos o residentes permanentes de EE. UU.",
+    "not_required": "Sin requisito de ciudadanía",
+    "other_rule": "Tiene su propia regla de ciudadanía o de permiso de trabajo. Revisa los detalles."
   },
   "demographics": {
     "hispanic": "Hispano o latino",
@@ -110,11 +118,10 @@
     "recs_needed": "Cartas de recomendación: {count}",
     "fafsa_required": "Requiere la FAFSA (la aplicación federal de ayuda financiera para estudiantes)",
     "accepts_tasfa": "Acepta la TASFA (la aplicación de ayuda financiera estatal de Texas)",
-    "citizenship_required": "Requiere ciudadanía o residencia de EE. UU.",
-    "no_citizenship_required": "Sin requisito de ciudadanía",
     "interview": "Requiere entrevista",
     "renewable": "Renovable",
     "gpa_min": "Promedio (GPA) mínimo de {gpa}",
+    "sat_min": "Puntaje mínimo del SAT: {score}",
     "application_in_english": "La solicitud está en inglés.",
     "summary_english_only": "Este resumen aún no está traducido, así que se muestra en inglés.",
     "who": "Para quién es",
