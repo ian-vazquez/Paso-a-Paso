@@ -160,7 +160,7 @@ The search and filters feature, and the AI help pre-filter, both read these stru
 - A number out of range: `gpa_min` outside 0 to 5, `sat_min` outside 400 to 1600, `opens_month` outside 1 to 12, or a negative amount or `recs_needed`
 - Bad date format (must be ISO `YYYY-MM-DD`), or a date that doesn't exist
 - `NaN` or `Infinity` as a number
-- URL not starting with `https://`, with no site name, or with spaces
+- URL not starting with `https://`, with no real site name (like `example.org`), or with spaces
 - `specific_districts` with no district named, or `specific_schools` with no school named
 - A `first_gen`, `demographic` or `field_specific` category with no matching tag, or a tag without its category
 - `citizenship` is `other_rule` but `requirements.other` has no English text

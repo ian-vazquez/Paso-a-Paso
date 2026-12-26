@@ -22,7 +22,7 @@ No card design, filters or apply button.
 | `citizens_only` | Only U.S. citizens | U.S. citizens only | Solo para ciudadanos de EE. UU. |
 | `citizens_or_permanent_residents` | U.S. citizens or permanent residents | U.S. citizens or permanent residents only | Solo para ciudadanos o residentes permanentes de EE. UU. |
 | `not_required` | The page says citizenship isn't needed | No citizenship requirement (as today) | Sin requisito de ciudadanía (as today) |
-| `other_rule` | The page has a different rule | Has its own citizenship or work rule. See the details. | Tiene su propia regla de ciudadanía o de permiso de trabajo. Revisa los detalles. |
+| `other_rule` | The page has a different rule | Has its own citizenship or work rule. See the details. | Esta beca tiene una regla específica de ciudadanía o de permiso de trabajo. Revisa los detalles. |
 | `null` | Not stated | Nothing shown | Nothing shown |
 
 - `other_rule` needs the rule written in `requirements.other`.

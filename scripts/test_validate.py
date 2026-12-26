@@ -384,7 +384,27 @@ class TestBadValuesOnceAccepted(ValidateTestCase):
     def test_web_address_with_no_site_name(self):
         for value in ("https://", "https:///path", "https://?q=1", "https://["):
             with self.subTest(value=value):
-                self.assertRejected(entry(source_url=value), "has no site name")
+                self.assertRejected(entry(source_url=value), "has no real site name")
+
+    def test_web_address_with_a_bad_site_name(self):
+        for value in (
+            "https://https://example.org",
+            "https://...",
+            "https://.",
+            "https://example",
+            "https://example..org",
+        ):
+            with self.subTest(value=value):
+                self.assertRejected(entry(source_url=value), "has no real site name")
+
+    def test_normal_web_addresses_pass(self):
+        for value in (
+            "https://example.org",
+            "https://www.my-site.example.org/a/b?c=d#e",
+            "https://example.org:8443/apply",
+        ):
+            with self.subTest(value=value):
+                self.assertAccepted(entry(source_url=value))
 
     def test_web_address_with_spaces(self):
         for value in ("https://exa mple.com", "https://example.com/a b", "https://example.com\n"):

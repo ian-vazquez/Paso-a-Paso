@@ -1,7 +1,7 @@
 # Evidence Rule (drafting entries from sponsor pages)
 When Ian asks Claude to draft entries:
 1. Sources: fetch only the entry's `source_url` and pages on the same sponsor domain linked from it (eligibility, FAQ, application pages). No aggregators, no search results, no memory.
-2. Every non-null field must have a supporting quote copied verbatim from a fetched page, plus that page's URL. No quote → the field stays `null`. Reasoning from a quote ("Pell-eligible, so FAFSA is required") is NOT evidence — the conclusion must be stated on the page. The one exception is school types, below.
+2. Every non-null field must have a supporting quote copied verbatim from a fetched page, plus that page's URL. No quote → the field stays `null`. Reasoning from a quote ("Pell-eligible, so FAFSA is required") is NOT evidence — the conclusion must be stated on the page. There are two exceptions, both explained below: school types, and proof of the application's language.
    - An empty list, `[]`, means the page says there is no restriction, so it needs a quote too. If the page doesn't say, use `null`.
 3. If a page can't be fetched (blocked, login, JavaScript-only), say so and leave that entry's fields for Ian.
 4. Write the evidence to `research/batches/batch-N/evidence.md` (format below). Draft entries go in `research/batches/batch-N/drafts.json` with `last_verified: null`. They stay there until Ian approves them and gives a date. Only then do they go into `data/scholarships.json`.

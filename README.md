@@ -145,8 +145,8 @@ Add an object to the array in `data/scholarships.json`:
 }
 ```
 
-`categories` can't stay empty, so add at least one. `districts` and `schools` are the
-only lists that never use `null`.
+`categories` can't stay empty, so add at least one. `districts` and `schools` never
+use `null` either. Leave them as `[]` when they don't apply.
 
 ### 3. The one rule that matters most
 

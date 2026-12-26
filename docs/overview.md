@@ -36,6 +36,7 @@ Every card has the same shape, so a list can be scanned quickly.
 - In Spanish, use "aplicación" everywhere, not "solicitud." The only leftover is `application_in_english` in `src/i18n/es.json`.
 - Hagan's card shows how long the text gets, so use it to test the new design.
 - The sponsors' application links are saved in `research/batches/recheck-2026-12-23/report.md` for when the apply button comes back.
+- Add automated tests for the card code, including a card with `null` in every field that allows it.
 
 ### Look and feel
 

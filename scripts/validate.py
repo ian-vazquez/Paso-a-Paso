@@ -86,6 +86,8 @@ CITIZENSHIP = {
 FIRST_GEN = "first_gen"
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Names joined by dots, like "www.example.org". \w allows accented site names.
+SITE_NAME_PATTERN = re.compile(r"[\w-]+(?:\.[\w-]+)+")
 ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # Every key an entry must have, in schema order. Presence is checked against
@@ -320,14 +322,18 @@ def check_https_url(report: Report, eid: str, field: str, value, *, allow_null: 
     elif re.search(r"\s", value):
         report.error(eid, f"{field}: must not contain spaces or line breaks — got {value!r}")
     elif not has_site_name(value):
-        report.error(eid, f"{field}: has no site name after https:// — got {value!r}")
+        report.error(eid, f"{field}: has no real site name (like example.org) after https:// — got {value!r}")
 
 
 def has_site_name(url: str) -> bool:
+    """Checks the shape only. It can't tell whether the site exists."""
     try:
-        return bool(urlsplit(url).hostname)
+        hostname = urlsplit(url).hostname or ""
     except ValueError:  # raised for malformed addresses such as "https://["
         return False
+    # The dot also catches a double paste, "https://https://example.org",
+    # where the site name would be read as "https".
+    return SITE_NAME_PATTERN.fullmatch(hostname) is not None
 
 
 def check_named_places(report: Report, eid: str, entry: dict) -> None:
