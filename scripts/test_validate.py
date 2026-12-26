@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Tests for scripts/validate.py. Standard library only (unittest).
+Tests for scripts/validate.py, and for the label check in scripts/check_i18n.py.
+Standard library only (unittest).
 
     python3 scripts/test_validate.py
 
@@ -20,9 +21,11 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import check_i18n  # noqa: E402
 import validate  # noqa: E402
 
 TODAY = "2026-10-15"
@@ -493,6 +496,59 @@ class TestMalformedFile(ValidateTestCase):
         code, out = self.run_validator('{"id": "a"}')
         self.assertEqual(code, 1, msg=out)
         self.assertIn("top level of the file must be a list", out)
+
+
+class TestLabelCheck(unittest.TestCase):
+    """check_i18n.py fails when an allowed value has no label."""
+
+    def run_check(self, *, remove_from_en=None, remove_from_es=None):
+        """Runs the check on copies of the real files, minus one (section, value) label."""
+        with tempfile.TemporaryDirectory() as tmp:
+            en_copy = self.copy_without(check_i18n.EN_FILE, Path(tmp) / "en.json", remove_from_en)
+            es_copy = self.copy_without(check_i18n.ES_FILE, Path(tmp) / "es.json", remove_from_es)
+            buffer = io.StringIO()
+            with mock.patch.multiple(check_i18n, EN_FILE=en_copy, ES_FILE=es_copy):
+                with redirect_stdout(buffer):
+                    code = check_i18n.main()
+            return code, buffer.getvalue()
+
+    def copy_without(self, source, target, label):
+        labels = json.loads(source.read_text(encoding="utf-8"))
+        if label:
+            section, value = label
+            del labels[section][value]
+        target.write_text(json.dumps(labels), encoding="utf-8")
+        return target
+
+    def test_current_files_pass(self):
+        code, out = self.run_check()
+        self.assertEqual(code, 0, msg=out)
+
+    def test_any_label_missing_from_both_files_fails(self):
+        for section, values in check_i18n.LABELED_VALUES.items():
+            for value in sorted(values):
+                with self.subTest(label=f"{section}.{value}"):
+                    label = (section, value)
+                    code, out = self.run_check(remove_from_en=label, remove_from_es=label)
+                    self.assertEqual(code, 1, msg=out)
+                    self.assertIn(
+                        f"'{section}.{value}' is an allowed value with no label in en.json or es.json",
+                        out,
+                    )
+
+    def test_label_missing_from_one_file_fails(self):
+        label = ("demographics", "hispanic")
+        for argument, name in (("remove_from_en", "en.json"), ("remove_from_es", "es.json")):
+            with self.subTest(file=name):
+                code, out = self.run_check(**{argument: label})
+                self.assertEqual(code, 1, msg=out)
+                self.assertIn(f"'demographics.hispanic' is an allowed value with no label in {name}", out)
+
+    def test_values_come_from_validate(self):
+        """Every section uses validate.py's own set, not a copy of it."""
+        for section, values in check_i18n.LABELED_VALUES.items():
+            with self.subTest(section=section):
+                self.assertIs(values, getattr(validate, section.upper()))
 
 
 class TestRealDataFile(ValidateTestCase):

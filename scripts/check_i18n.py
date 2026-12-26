@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Check that the two i18n files stay in step with each other and with the page.
+Check that the two i18n files stay in step with each other, the page and the
+allowed values in the scholarship data.
 
     python3 scripts/check_i18n.py
 
@@ -17,6 +18,8 @@ Checks:
   2. no value is an empty string (an empty translation is a silent blank)
   3. {placeholders} match between the two languages for every key
   4. every data-i18n / data-i18n-attr key used in index.html actually exists
+  5. every allowed value (tag, grade, citizenship rule...) has a label in both
+     files. The values are read from validate.py, so there is only one list
 
 Keys beginning with "_" are metadata (see the _meta block in es.json) and are
 skipped everywhere, matching how src/i18n.js treats them.
@@ -29,10 +32,25 @@ import re
 import sys
 from pathlib import Path
 
+import validate  # scripts/validate.py, in this same folder
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EN_FILE = REPO_ROOT / "src" / "i18n" / "en.json"
 ES_FILE = REPO_ROOT / "src" / "i18n" / "es.json"
 HTML_FILE = REPO_ROOT / "index.html"
+
+# i18n section -> the values that need a label there. application_language is
+# left out on purpose: its values are never shown, so they have no labels.
+LABELED_VALUES = {
+    "categories": validate.CATEGORIES,
+    "residency": validate.RESIDENCY,
+    "grade_levels": validate.GRADE_LEVELS,
+    "degree_types": validate.DEGREE_TYPES,
+    "fields_of_study": validate.FIELDS_OF_STUDY,
+    "demographics": validate.DEMOGRAPHICS,
+    "cycle_status": validate.CYCLE_STATUS,
+    "citizenship": validate.CITIZENSHIP,
+}
 
 PLACEHOLDER_PATTERN = re.compile(r"\{(\w+)\}")
 
@@ -60,6 +78,21 @@ def keys_used_in_html(html: str) -> set[str]:
             if key.strip():
                 used.add(key.strip())
     return used
+
+
+def missing_labels(en: dict[str, str], es: dict[str, str]) -> list[str]:
+    """
+    One problem per allowed value with no label. Comparing the two files can't
+    find a label missing from both, and a card would show the raw tag name.
+    """
+    problems = []
+    for section, values in LABELED_VALUES.items():
+        for value in sorted(values):
+            key = f"{section}.{value}"
+            files = [name for name, table in (("en.json", en), ("es.json", es)) if key not in table]
+            if files:
+                problems.append(f"'{key}' is an allowed value with no label in {' or '.join(files)}")
+    return problems
 
 
 def main() -> int:
@@ -117,6 +150,9 @@ def main() -> int:
     for key in sorted(used - set(en)):
         problems.append(f"index.html uses '{key}', which is not in en.json")
 
+    # 5. A label for every allowed value ------------------------------------
+    problems.extend(missing_labels(en, es))
+
     if problems:
         print(f"\nPROBLEMS ({len(problems)})")
         for problem in problems:
@@ -124,7 +160,7 @@ def main() -> int:
         print(f"\nFAIL — {len(problems)} problem(s).")
         return 1
 
-    print("\nPASS — key sets match, no empty strings, placeholders agree.")
+    print("\nPASS — key sets match, no empty strings, placeholders agree, every value has a label.")
     return 0
 
 
