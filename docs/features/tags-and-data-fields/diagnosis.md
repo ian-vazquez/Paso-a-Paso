@@ -2,7 +2,7 @@
 
 Status: DRAFT. Written December 24, 2026. Ian's answers added December 25, 2026 in section 8.
 Goes in the repo at `docs/features/tags-and-data-fields/diagnosis.md`.
-Based on `main` at commit `2addeef`. Nothing in the repo has been changed.
+Based on `main` at commit `9aa5199`. Nothing in the repo has been changed.
 
 ## 1. The problem
 

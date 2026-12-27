@@ -48,6 +48,14 @@ Ian's answers for the tags and data fields feature. The exact rules are in its [
 13. **Opening months:** Ian changes the January statuses by hand. The validator warns when an upcoming entry's opening month arrives.
 14. **Validator gaps:** fix all four extra ones from the diagnosis.
 
+## December 26, 2026
+
+- A Dates tab lists scholarship deadlines, opening dates and Paso a Paso workshops, grouped by month. It is a list, not a grid.
+- If a sponsor gives only a month, the tab shows the month and never guesses a day.
+- Each workshop shows its date, time, place, who can come, a one or two sentence summary of what it's for, and a sign-up link if there is one, in English and Spanish.
+- Workshops get their own data file, `data/workshops.json`. Past workshops hide automatically.
+- Dates is built right after cards and tab layout.
+
 ## Still open
 
 See section 10 of [overview.md](overview.md).
