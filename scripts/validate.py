@@ -27,11 +27,14 @@ demographic tag means editing this file, which shows up in a diff for review.
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
+import math
 import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_FILE = REPO_ROOT / "data" / "scholarships.json"
@@ -39,9 +42,11 @@ DEFAULT_DATA_FILE = REPO_ROOT / "data" / "scholarships.json"
 # Warning thresholds (docs/schema.md).
 STALE_VERIFICATION_DAYS = 45
 DEADLINE_SOON_DAYS = 14
+# An upcoming entry warns in its opening month and for this many months after it.
+OPENING_CHECK_MONTHS_AFTER = 2
 
-# `requirements` has 7 fields: 5 yes/no flags, the numeric recs_needed, and the
-# bilingual `other` prose block. Only the 6 non-prose fields carry facts we can
+# `requirements` has 7 fields: 4 yes/no flags, the citizenship rule, the numeric
+# recs_needed, and the bilingual `other` prose block. Only the 6 non-prose fields carry facts we can
 # count as known-or-unknown, so the "needs more research" warning looks at those
 # 6 and ignores `other`.
 COUNTABLE_REQUIREMENT_FIELDS = 6
@@ -54,7 +59,8 @@ MANY_NULL_REQUIREMENTS = 4  # warn at 4 or more of those 6 being null
 
 CYCLE_STATUS = {"open", "upcoming", "closed_reopens", "rolling", "unknown"}
 CATEGORIES = {"merit", "need_based", "first_gen", "regional", "demographic", "field_specific"}
-GRADE_LEVELS = {"hs_junior", "hs_senior", "college"}
+# A college freshman is `college`. The hs_ levels are high school only.
+GRADE_LEVELS = {"hs_freshman", "hs_sophomore", "hs_junior", "hs_senior", "college"}
 RESIDENCY = {"el_paso_county", "specific_districts", "specific_schools", "texas", "national"}
 DEGREE_TYPES = {"associate", "bachelor", "trade_technical"}
 FIELDS_OF_STUDY = {"stem", "cs", "nursing", "education", "hospitality", "business"}
@@ -68,8 +74,20 @@ DEMOGRAPHICS = {
     "military_connected",
 }
 APPLICATION_LANGUAGE = {"en", "es", "both"}
+CITIZENSHIP = {
+    "citizens_only",
+    "citizens_or_permanent_residents",
+    "not_required",
+    "other_rule",  # the rule itself must be written in requirements.other
+}
+
+# The one background tag that has a category of its own. Every other background
+# tag goes with the `demographic` category.
+FIRST_GEN = "first_gen"
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Names joined by dots, like "www.example.org". \w allows accented site names.
+SITE_NAME_PATTERN = re.compile(r"[\w-]+(?:\.[\w-]+)+")
 ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # Every key an entry must have, in schema order. Presence is checked against
@@ -91,8 +109,10 @@ ENTRY_FIELDS = [
     "districts",
     "schools",
     "eligible_institutions",
+    "institutions_list_url",
     "degree_types",
     "gpa_min",
+    "sat_min",
     "fields_of_study",
     "demographics",
     "requirements",
@@ -109,15 +129,18 @@ REQUIREMENT_FLAGS = [
     "essay_required",
     "fafsa_required",
     "accepts_tasfa",
-    "citizenship_required",
     "interview",
 ]
-COUNTABLE_REQUIREMENTS = [*REQUIREMENT_FLAGS, "recs_needed"]
+COUNTABLE_REQUIREMENTS = [*REQUIREMENT_FLAGS, "citizenship", "recs_needed"]
 REQUIREMENT_FIELDS = [*COUNTABLE_REQUIREMENTS, "other"]
 
 # A weighted GPA can exceed 4.0, so the ceiling is generous; it exists only to
 # catch a percentage (e.g. 85) typed into a GPA field.
 GPA_MAX = 5.0
+
+# The range of a total SAT score. Section scores and ACT scores go in the text.
+SAT_MIN = 400
+SAT_MAX = 1600
 
 
 class Report:
@@ -179,6 +202,10 @@ def check_number_or_null(
     if not is_number(value):
         report.error(eid, f"{field}: must be a number or null — got {type_name(value)}")
         return
+    # Python's JSON reader accepts NaN and Infinity, but browsers don't.
+    if isinstance(value, float) and not math.isfinite(value):
+        report.error(eid, f"{field}: {value} is not a real number")
+        return
     if minimum is not None and value < minimum:
         report.error(eid, f"{field}: {value} is below the minimum of {minimum}")
     if maximum is not None and value > maximum:
@@ -213,7 +240,11 @@ def check_bilingual(report: Report, eid: str, field: str, value) -> None:
         report.error(eid, f"{field}: unexpected key '{extra}' (only 'en' and 'es' are allowed)")
 
 
-def check_enum(report: Report, eid: str, field: str, value, allowed: set[str]) -> None:
+def check_enum(
+    report: Report, eid: str, field: str, value, allowed: set[str], *, allow_null: bool = False
+) -> None:
+    if value is None and allow_null:
+        return
     if not isinstance(value, str):
         report.error(eid, f"{field}: must be a string, got {type_name(value)}")
     elif value not in allowed:
@@ -221,8 +252,18 @@ def check_enum(report: Report, eid: str, field: str, value, allowed: set[str]) -
 
 
 def check_enum_list(
-    report: Report, eid: str, field: str, value, allowed: set[str], *, min_items: int = 0
+    report: Report,
+    eid: str,
+    field: str,
+    value,
+    allowed: set[str],
+    *,
+    min_items: int = 0,
+    allow_null: bool = False,
 ) -> None:
+    """A list of allowed values. null = the page doesn't say; [] = it says no restriction."""
+    if value is None and allow_null:
+        return
     if not isinstance(value, list):
         report.error(eid, f"{field}: must be a list, got {type_name(value)}")
         return
@@ -237,8 +278,12 @@ def check_enum_list(
         report.error(eid, f"{field}: '{dup}' is listed more than once")
 
 
-def check_string_list(report: Report, eid: str, field: str, value) -> None:
+def check_string_list(
+    report: Report, eid: str, field: str, value, *, allow_null: bool = False
+) -> None:
     """A free-text list (districts, schools, eligible_institutions)."""
+    if value is None and allow_null:
+        return
     if not isinstance(value, list):
         report.error(eid, f"{field}: must be a list, got {type_name(value)}")
         return
@@ -274,6 +319,80 @@ def check_https_url(report: Report, eid: str, field: str, value, *, allow_null: 
         report.error(eid, f"{field}: must be a string, got {type_name(value)}")
     elif not value.startswith("https://"):
         report.error(eid, f"{field}: must start with https:// — got {value!r}")
+    elif re.search(r"\s", value):
+        report.error(eid, f"{field}: must not contain spaces or line breaks — got {value!r}")
+    elif not has_site_name(value):
+        report.error(eid, f"{field}: has no real site name (like example.org) after https:// — got {value!r}")
+
+
+def has_site_name(url: str) -> bool:
+    """Checks the shape only. It can't tell whether the site exists."""
+    try:
+        hostname = urlsplit(url).hostname or ""
+    except ValueError:  # raised for malformed addresses such as "https://["
+        return False
+    # The dot also catches a double paste, "https://https://example.org",
+    # where the site name would be read as "https".
+    return SITE_NAME_PATTERN.fullmatch(hostname) is not None
+
+
+def check_named_places(report: Report, eid: str, entry: dict) -> None:
+    """A residency of "specific ..." has to say which ones."""
+    for residency, field in (("specific_districts", "districts"), ("specific_schools", "schools")):
+        if entry.get("residency") == residency and entry.get(field) == []:
+            report.error(eid, f"{field}: must name at least one when residency is '{residency}'")
+
+
+def check_categories_match_tags(report: Report, eid: str, entry: dict) -> None:
+    """A background or field category needs a matching tag, and the other way around."""
+    categories = entry.get("categories")
+    demographics = entry.get("demographics")
+    fields = entry.get("fields_of_study")
+    demographics = [] if demographics is None else demographics
+    fields = [] if fields is None else fields
+    if not all(isinstance(value, list) for value in (categories, demographics, fields)):
+        return  # the wrong type is already reported
+
+    pairs = [
+        ("first_gen", "demographics tag 'first_gen'", FIRST_GEN in demographics),
+        (
+            "demographic",
+            "demographics tag other than 'first_gen'",
+            any(tag != FIRST_GEN for tag in demographics),
+        ),
+        ("field_specific", "fields_of_study tag", bool(fields)),
+    ]
+    for category, tag_label, has_tag in pairs:
+        if category in categories and not has_tag:
+            report.error(eid, f"categories: '{category}' is listed but there is no {tag_label}")
+        elif has_tag and category not in categories:
+            report.error(eid, f"categories: there is a {tag_label}, so '{category}' must be listed")
+
+
+def check_other_rule_text(report: Report, eid: str, requirements: dict) -> None:
+    """The card says "See the details" for other_rule, so the details must exist."""
+    if requirements.get("citizenship") != "other_rule":
+        return
+    other = requirements.get("other")
+    text = other.get("en") if isinstance(other, dict) else None
+    if not isinstance(text, str) or not text.strip():
+        report.error(
+            eid, "requirements.other.en: must state the rule when citizenship is 'other_rule'"
+        )
+
+
+def warn_if_should_have_opened(report: Report, eid: str, entry: dict, today: date) -> None:
+    """Nothing changes `upcoming` to `open` by itself, so remind Ian to look."""
+    month = entry.get("opens_month")
+    if entry.get("cycle_status") != "upcoming" or type(month) is not int or not 1 <= month <= 12:
+        return
+    months_since = (today.month - month) % 12  # 0 = this month; wraps across New Year
+    if months_since <= OPENING_CHECK_MONTHS_AFTER:
+        report.warn(
+            eid,
+            f"opens_month was {calendar.month_name[month]}. "
+            "Check whether it has opened, and update cycle_status.",
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -298,7 +417,8 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
 
     # --- identity and display text -----------------------------------------
     if isinstance(raw_id, str):
-        if not ID_PATTERN.match(raw_id):
+        # fullmatch, because "$" also accepts a line break at the end.
+        if not ID_PATTERN.fullmatch(raw_id):
             report.error(
                 eid,
                 "id: use lowercase letters, numbers and single hyphens, e.g. 'sponsor-name-2026'",
@@ -333,15 +453,36 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
 
     # --- who it is for ------------------------------------------------------
     check_enum_list(report, eid, "categories", entry.get("categories"), CATEGORIES, min_items=1)
-    check_enum_list(report, eid, "grade_levels", entry.get("grade_levels"), GRADE_LEVELS)
-    check_enum(report, eid, "residency", entry.get("residency"), RESIDENCY)
+    check_enum_list(report, eid, "grade_levels", entry.get("grade_levels"), GRADE_LEVELS, allow_null=True)
+    check_enum(report, eid, "residency", entry.get("residency"), RESIDENCY, allow_null=True)
     check_string_list(report, eid, "districts", entry.get("districts"))
     check_string_list(report, eid, "schools", entry.get("schools"))
-    check_string_list(report, eid, "eligible_institutions", entry.get("eligible_institutions"))
-    check_enum_list(report, eid, "degree_types", entry.get("degree_types"), DEGREE_TYPES)
+    check_string_list(
+        report, eid, "eligible_institutions", entry.get("eligible_institutions"), allow_null=True
+    )
+    check_https_url(
+        report, eid, "institutions_list_url", entry.get("institutions_list_url"), allow_null=True
+    )
+    check_enum_list(
+        report, eid, "degree_types", entry.get("degree_types"), DEGREE_TYPES, allow_null=True
+    )
     check_number_or_null(report, eid, "gpa_min", entry.get("gpa_min"), minimum=0, maximum=GPA_MAX)
-    check_enum_list(report, eid, "fields_of_study", entry.get("fields_of_study"), FIELDS_OF_STUDY)
-    check_enum_list(report, eid, "demographics", entry.get("demographics"), DEMOGRAPHICS)
+    check_int_or_null(
+        report, eid, "sat_min", entry.get("sat_min"), minimum=SAT_MIN, maximum=SAT_MAX
+    )
+    check_enum_list(
+        report,
+        eid,
+        "fields_of_study",
+        entry.get("fields_of_study"),
+        FIELDS_OF_STUDY,
+        allow_null=True,
+    )
+    check_enum_list(
+        report, eid, "demographics", entry.get("demographics"), DEMOGRAPHICS, allow_null=True
+    )
+    check_named_places(report, eid, entry)
+    check_categories_match_tags(report, eid, entry)
 
     # --- requirements -------------------------------------------------------
     requirements = entry.get("requirements")
@@ -357,14 +498,28 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
             report.error(eid, f"requirements: unexpected field '{extra}' — not in the schema")
         for field in REQUIREMENT_FLAGS:
             check_bool_or_null(report, eid, f"requirements.{field}", requirements.get(field))
+        check_enum(
+            report,
+            eid,
+            "requirements.citizenship",
+            requirements.get("citizenship"),
+            CITIZENSHIP,
+            allow_null=True,
+        )
         check_int_or_null(
             report, eid, "requirements.recs_needed", requirements.get("recs_needed"), minimum=0
         )
         check_bilingual(report, eid, "requirements.other", requirements.get("other"))
+        check_other_rule_text(report, eid, requirements)
 
     # --- language, links, prose --------------------------------------------
     check_enum(
-        report, eid, "application_language", entry.get("application_language"), APPLICATION_LANGUAGE
+        report,
+        eid,
+        "application_language",
+        entry.get("application_language"),
+        APPLICATION_LANGUAGE,
+        allow_null=True,
     )
     check_https_url(report, eid, "source_url", entry.get("source_url"), allow_null=False)
     check_https_url(report, eid, "apply_url", entry.get("apply_url"), allow_null=True)
@@ -413,6 +568,7 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
         report.warn(eid, "cycle_status is 'open' but deadline is null — students cannot tell how long they have")
     if cycle_status == "upcoming" and opens_month is None:
         report.warn(eid, "cycle_status is 'upcoming' but opens_month is null — students cannot tell when to come back")
+    warn_if_should_have_opened(report, eid, entry, today)
 
     if deadline is not None:
         days_left = (deadline - today).days
@@ -439,7 +595,7 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
         if null_count >= MANY_NULL_REQUIREMENTS:
             report.warn(
                 eid,
-                f"{null_count} of the {COUNTABLE_REQUIREMENT_FIELDS} yes/no requirement fields are "
+                f"{null_count} of the {COUNTABLE_REQUIREMENT_FIELDS} requirement fields are "
                 "null — the entry may need more research",
             )
 

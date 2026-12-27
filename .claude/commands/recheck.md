@@ -54,7 +54,10 @@ Put these rules in both prompts:
 
 - Follow the Evidence Rule: read only the `source_url` and pages on the same sponsor domain linked from it. No aggregators, no search results, no memory.
 - For every field, record the value, the exact words copied from the page, and that page's address. If no words on the page state it, the value is `null`. A conclusion you reasoned your way to is not evidence.
+- There are two exceptions. The first is school types in `degree_types`: two-year college means `associate`, four-year college means `bachelor`, and vocational, trade or technical school means `trade_technical`. Still record the quote.
+- The second is `application_language`. With no quote, open the application form's public link, even on another domain, and record the language you see, the link and today's date. Never sign in or fill anything in, and take no other fact from a form on another domain. If you can't see the form, record `null` and say so.
 - `false` means the page explicitly says no. `null` means the page doesn't say.
+- In a list, `null` means the page doesn't say, and `[]` means the page says there is no restriction. Only use `[]` with a quote that says so.
 - Copy quotes from the page's real text, not from a summary of it.
 - Say whether the page shows a next cycle, with the quote.
 - If a page is blocked, needs a login or doesn't load, say so. Don't fill the gap from anywhere else.
@@ -68,9 +71,13 @@ Compare both results with the entry, field by field. A field is a discrepancy if
 
 - either agent found a value that differs from the current one
 - the two agents disagree with each other
-- the entry has a value and either agent found no quote for it
+- the entry has a value and either agent found no quote for it, except where the Evidence Rule accepts other proof
 
-`null`, `[]` and empty text all count as "not stated," and so does `unknown` in `cycle_status`. When the page doesn't state something, they are equal to each other and are not a discrepancy. If the page does state a value and the entry is empty, that is still a real discrepancy.
+`null` and `[]` are different in `grade_levels`, `degree_types`, `eligible_institutions`, `fields_of_study` and `demographics`. `null` means the page doesn't say. `[]` means the page says there is no restriction, so it counts as a value and needs a quote. If one side has `null` and the other has `[]`, that is a discrepancy.
+
+Everywhere else, `null` and empty text count as "not stated." So do `unknown` in `cycle_status` and `[]` in `districts` and `schools`. When the page doesn't state something, they are equal to each other and are not a discrepancy. If the page does state a value and the entry is empty, that is still a real discrepancy.
+
+For `application_language`, an agent that saw the form and noted the date has proof, even without a quote. If the entry says `en` and neither agent could see the form or found a quote, it isn't a discrepancy. Say in the report that the value rests on Ian's statement of December 25, 2026.
 
 For text fields such as `summary` and `notes`, compare the facts, not the wording. Skip `id`, `translation_reviewed` and `last_verified`, which don't come from the page.
 

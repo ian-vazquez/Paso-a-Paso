@@ -59,8 +59,8 @@ src/design-c.css           the live design, loaded after styles.css
 public/                    icons, copied into the build as they are
 data/scholarships.json     the scholarship list — the heart of the project
 scripts/validate.py        schema + sanity checks; CI runs this
-scripts/test_validate.py   tests for the validator
-scripts/check_i18n.py      en/es key parity; CI runs this too
+scripts/test_validate.py   tests for the validator and the label check
+scripts/check_i18n.py      en/es key parity, and a label for every tag; CI runs this too
 tests/search.test.js       tests for search.js; CI runs this too
 docs/overview.md           what we're building, and in what order
 docs/schema.md             every field, allowed values and validation rules
@@ -115,25 +115,27 @@ Add an object to the array in `data/scholarships.json`:
   "cycle_status": "unknown",
   "opens_month": null,
   "categories": [],
-  "grade_levels": [],
-  "residency": "national",
+  "grade_levels": null,
+  "residency": null,
   "districts": [],
   "schools": [],
-  "eligible_institutions": [],
-  "degree_types": [],
+  "eligible_institutions": null,
+  "institutions_list_url": null,
+  "degree_types": null,
   "gpa_min": null,
-  "fields_of_study": [],
-  "demographics": [],
+  "sat_min": null,
+  "fields_of_study": null,
+  "demographics": null,
   "requirements": {
     "essay_required": null,
     "recs_needed": null,
     "fafsa_required": null,
     "accepts_tasfa": null,
-    "citizenship_required": null,
+    "citizenship": null,
     "interview": null,
     "other": { "en": "", "es": "" }
   },
-  "application_language": "en",
+  "application_language": null,
   "source_url": "https://",
   "apply_url": null,
   "summary": { "en": "", "es": "" },
@@ -143,6 +145,9 @@ Add an object to the array in `data/scholarships.json`:
 }
 ```
 
+`categories` can't stay empty, so add at least one. `districts` and `schools` never
+use `null` either. Leave them as `[]` when they don't apply.
+
 ### 3. The one rule that matters most
 
 > **Unknown is `null`. Never a guess.**
@@ -150,6 +155,9 @@ Add an object to the array in `data/scholarships.json`:
 A fact we don't have is hidden on the card. A guessed deadline can cost a
 student a scholarship. If the page is vague, leave the structured field `null`
 and explain what it actually says in `notes`.
+
+In a list, `null` and `[]` mean different things. `null` means the page doesn't
+say. `[]` means the page says there is no restriction, and it needs a quote.
 
 Not every field accepts `null`. `docs/schema.md` lists which ones do, and what the
 others use instead.
@@ -164,16 +172,19 @@ others use instead.
 | `cycle_status` | `open`, `upcoming`, `closed_reopens`, `rolling`, `unknown` |
 | `opens_month` | month number 1–12 for when applications open; `null` if not stated |
 | `categories` | at least one: `merit`, `need_based`, `first_gen`, `regional`, `demographic`, `field_specific` |
-| `grade_levels` | `hs_junior`, `hs_senior`, `college`. Empty means it does not say |
-| `residency` | one of `el_paso_county`, `specific_districts`, `specific_schools`, `texas`, `national` |
-| `districts` / `schools` | fill these in when `residency` narrows to specific ones |
-| `eligible_institutions` | empty means any school |
+| `grade_levels` | `hs_freshman`, `hs_sophomore`, `hs_junior`, `hs_senior`, `college`. A college freshman is `college` |
+| `residency` | one of `el_paso_county`, `specific_districts`, `specific_schools`, `texas`, `national`. `null` if the page sets no home rule. Use `texas` when Texas students qualify, even if other states do too |
+| `districts` / `schools` | required when `residency` is `specific_districts` or `specific_schools`. Otherwise `[]` |
+| `eligible_institutions` | colleges where the award can be used. `[]` only if the page says any college. For a long list, name only the El Paso-area ones confirmed on it |
+| `institutions_list_url` | link to the sponsor's own college list. `null` if there is none |
 | `degree_types` | `associate`, `bachelor`, `trade_technical` |
-| `gpa_min` | the number the sponsor states, e.g. `2.5`. `null` if no GPA rule |
-| `fields_of_study` | empty means any field. Otherwise: `stem`, `cs`, `nursing`, `education`, `hospitality`, `business` |
-| `demographics` | empty means no restriction. Otherwise: `hispanic`, `first_gen`, `female`, `african_american`, `aapi`, `native_american`, `military_connected` |
+| `gpa_min` | the number the sponsor states, e.g. `2.5`. `null` if not stated |
+| `sat_min` | lowest total SAT score, 400 to 1600. ACT and section scores go in the text |
+| `fields_of_study` | `[]` only if the page says any field. Otherwise: `stem`, `cs`, `nursing`, `education`, `hospitality`, `business` |
+| `demographics` | groups the scholarship is for or focuses on, even if it doesn't require them. `[]` only if the page says there is no restriction. Otherwise: `hispanic`, `first_gen`, `female`, `african_american`, `aapi`, `native_american`, `military_connected` |
 | `requirements.recs_needed` | how many letters, as a number |
-| `application_language` | `en`, `es`, or `both` — the language of the **application form**, not the summary |
+| `requirements.citizenship` | `citizens_only`, `citizens_or_permanent_residents`, `not_required`, `other_rule`. `other_rule` needs the rule written in `requirements.other` |
+| `application_language` | `en`, `es`, or `both` — the language of the **application form**, not the summary. `null` if nobody has seen the form and the page doesn't say |
 | `source_url` | the page you verified against. Shown on every card. Required, `https://` |
 | `apply_url` | the form itself, if it is a different page. `null` otherwise |
 | `summary.en` | 1–3 plain sentences. Required. Write for a 17-year-old, not a grant officer |
@@ -185,8 +196,11 @@ approval first, because the filters and a later AI help feature both read them.
 The lists live in `scripts/validate.py`, so a new tag shows up in a diff. A new
 tag also needs a label in **both** `en.json` and `es.json`, because an unlabelled
 tag would render as a raw `snake_case` string on a card. `check_i18n.py` fails the
-build if a label is in only one of the two files. It doesn't catch a tag with no
-label in either one, so check that by hand.
+build if a label is missing from either file, and names the missing one.
+
+Categories must match tags. The `first_gen` tag goes with the `first_gen` category,
+any other `demographics` tag goes with `demographic`, and any `fields_of_study` tag
+goes with `field_specific`. The validator fails if one is there without the other.
 
 ### 5. Validate before committing
 
@@ -204,6 +218,7 @@ human, not blockers:
 | `last_verified` older than 45 days | re-open the source page and re-date it |
 | deadline within 14 days | confirm it is still accurate before the next deploy |
 | 4+ requirement fields null | the entry could use more research, if the source supports it |
+| `opens_month was January…` | an `upcoming` entry may have opened. Check the page and update `cycle_status` |
 | `open` but the deadline has passed | change `cycle_status`; the site treats it as closed regardless |
 | placeholder example entry | the two `example-` entries must be deleted before launch |
 

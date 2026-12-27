@@ -32,6 +32,11 @@ Every card has the same shape, so a list can be scanned quickly.
 - **Always visible:** category tag, name, deadline, award (or cost and pay, for programs), who it's for, a one-sentence summary, official link, last verified date.
 - **Behind "See details":** requirements, longer notes.
 - Keep the orange deadline bar.
+- Time-sensitive notes stay visible near the deadline, never behind "See details." Example: Dr. Juan Andrade Jr.'s "Aplica con tiempo."
+- In Spanish, use "aplicación" everywhere, not "solicitud." The only leftover is `application_in_english` in `src/i18n/es.json`.
+- Hagan's card shows how long the text gets, so use it to test the new design.
+- The sponsors' application links are saved in `research/batches/recheck-2026-12-23/report.md` for when the apply button comes back.
+- Add automated tests for the card code, including a card with `null` in every field that allows it.
 
 ### Look and feel
 
@@ -112,13 +117,13 @@ These are separate features. Keep them separate in the code and on the page.
 ## 7. Build order
 
 0. **Repo setup.** Directory and `CLAUDE.md` changes in section 9.
-1. **Tags and data fields.** One task, since all of it changes the schema:
+1. **Tags and data fields.** One task, since all of it changes the schema. Part 1 (the fields, checks and labels) is built. Part 2 (filling in the tags from official pages) is next. See `docs/features/tags-and-data-fields/spec.md`.
    - Replace the yes/no `citizenship_required` field, which cannot say "citizens only."
    - Add a minimum SAT field, and freshman and sophomore grade levels.
    - Lock the tag list, then fill in tags on existing entries from their official pages. Most are empty today.
    - Make `scripts/check_i18n.py` fail when a tag has no label in either language file.
    - Make `scripts/validate.py` reject a bare `https://`, `NaN` as a number, and an `id` that ends in a line break.
-   - Fix the README field notes that give `null` or an empty list a different meaning, once open question 3 in section 10 is settled.
+   - Fix the README field notes that give `null` or an empty list a different meaning. Question 3 in section 10 has the answer.
 2. **Cards and tab layout.**
 3. **Search and filters.**
 4. **Quiz and Recommended.** No account.
@@ -185,18 +190,20 @@ tests/                        one test file per logic file
 - `data/scholarships.json` stays the one live file.
 - Claude does re-checks. Ian reviews discrepancies.
 
+### Answered (Ian, 2026-12-25)
+
+These were the tags task's open questions. They keep their numbers because other files point to them. The full list is in [decisions.md](decisions.md).
+
+1. **Citizenship field:** citizens only, citizens or permanent residents, not required, other rule, and `null` for not stated.
+2. **New field of study and background tags:** none for now. The approved ones stay, even if unused.
+3. **What a page doesn't say:** `null` means the page doesn't say. An empty list means the page says there is no restriction, and it needs a quote. `residency` and `application_language` also allow `null`. `cycle_status` keeps `unknown`.
+4. **A page's exact citizenship rule:** `other_rule`, with the rule written in `requirements.other`. This fits APIA and Amazon. JFK stays `null`.
+5. **`merit` and `need_based`:** `merit` when winners are chosen on grades, achievements or judged work. `need_based` when need is required or counts in choosing winners.
+6. **"Two-year or four-year":** recorded as `associate` and `bachelor`.
+7. **Open to some states:** `texas` when Texas students qualify, even if other states do too.
+8. **A long list of allowed colleges:** link to it in `institutions_list_url`, and name only the El Paso-area colleges confirmed on it.
+
 ### Still open
-
-Settle in the tags task:
-1. Citizenship field: *suggested values are citizens only, citizens or permanent residents, not required, and not stated.*
-2. Which new fields of study and background tags to add? *Suggested: only tags that at least one verified entry uses.*
-3. How should entries show what a page doesn't say? *Ian's preferred answer: `null` means the official page doesn't say, and an empty list means the page says there's no restriction. Lists, `residency` and `application_language` should allow `null`. `cycle_status` keeps `unknown`. The re-check found six entries marked `en` for `application_language` with no quote behind it: Amazon, APIA, Hagan, Equitable, Dr. Juan Andrade Jr. and Army ROTC. Every existing empty list must be re-checked against its official page before it counts as "no restriction."*
-
-4. Where does a page's exact citizenship rule go? *Left over from the December 23, 2026 re-check:* APIA Scholarship takes citizens, nationals and permanent residents of the U.S., the Marshall Islands, Micronesia and Palau, so its field stays `null` for now. Amazon asks for permission to work in the U.S., not citizenship. JFK mentions citizenship only for students at schools overseas.
-5. When does an entry get `merit` or `need_based`? No page read for Equitable, Regions or Taco Bell uses the word "merit." Taco Bell counts financial need as one factor, not a requirement.
-6. When a page says only "two-year or four-year," do we record `associate` and `bachelor`? This affects Burger King, Hagan and Dr. Juan Andrade Jr. Taco Bell's entry already does.
-7. How do we record a scholarship open to some states but not all? Regions covers 15 states including Texas and is marked `national` for now.
-8. How do we record a long list of allowed colleges? Hagan has 1,317 and Army ROTC has over 1,000. An empty list currently means any college.
 
 Settle in the cards and tabs feature. Nothing from the card rules in `docs/frontend-rules.md` counts as dropped until Ian decides:
 

@@ -94,20 +94,33 @@ function entryText(entry, field) {
  * Card
  * ------------------------------------------------------------------ */
 
+/**
+ * A list field, safe to loop over. null means the official page doesn't say,
+ * so there is nothing to show, the same as an empty list. Without this, one
+ * null would stop the script and hide every card after it.
+ */
+function listOrEmpty(value) {
+  return value ?? [];
+}
+
 /** "Who it's for": only the structured facts that are known. */
 function whoItsFor(entry) {
+  const institutions = listOrEmpty(entry.eligible_institutions);
   const parts = [
-    ...entry.grade_levels.map((g) => t(`grade_levels.${g}`)),
-    ...entry.degree_types.map((d) => t(`degree_types.${d}`)),
+    ...listOrEmpty(entry.grade_levels).map((g) => t(`grade_levels.${g}`)),
+    ...listOrEmpty(entry.degree_types).map((d) => t(`degree_types.${d}`)),
   ];
-  if (entry.eligible_institutions.length) {
-    parts.push(t('card.institutions', { schools: entry.eligible_institutions.join(', ') }));
+  // With a sponsor's college list, the names are only the El Paso-area ones we
+  // confirmed on it, so "For students at UTEP" would wrongly leave out the rest.
+  if (institutions.length && !entry.institutions_list_url) {
+    parts.push(t('card.institutions', { schools: institutions.join(', ') }));
   }
   if (entry.gpa_min != null) parts.push(t('card.gpa_min', { gpa: formatGpa(entry.gpa_min) }));
+  if (entry.sat_min != null) parts.push(t('card.sat_min', { score: entry.sat_min }));
   return parts.join(' · ');
 }
 
-/** Known requirement flags only. null means unknown, and unknown is not shown. */
+/** Known requirements only. null means unknown, and unknown is not shown. */
 function requirementItems(entry) {
   const r = entry.requirements;
   const items = [];
@@ -119,7 +132,7 @@ function requirementItems(entry) {
   if (r.recs_needed != null) items.push(t('card.recs_needed', { count: r.recs_needed }));
   flag(r.fafsa_required, 'card.fafsa_required', 'card.no_fafsa_required');
   flag(r.accepts_tasfa, 'card.accepts_tasfa', 'card.no_tasfa');
-  flag(r.citizenship_required, 'card.citizenship_required', 'card.no_citizenship_required');
+  if (r.citizenship != null) items.push(t(`citizenship.${r.citizenship}`));
   flag(r.interview, 'card.interview', 'card.no_interview');
   return items;
 }

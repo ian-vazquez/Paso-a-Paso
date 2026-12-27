@@ -29,6 +29,25 @@
 - AI help, essay help, application tracking and automatic discovery are future plans. Each needs its own approved spec first.
 - `docs/overview.md` is approved.
 
+## December 25, 2026
+
+Ian's answers for the tags and data fields feature. The exact rules are in its [spec](features/tags-and-data-fields/spec.md), and the questions are in section 7 of its [diagnosis](features/tags-and-data-fields/diagnosis.md).
+
+1. **Citizenship field:** `requirements.citizenship` replaces `citizenship_required`. Its values are `citizens_only`, `citizens_or_permanent_residents`, `not_required`, `other_rule`, and `null` for not stated.
+2. **`null` and empty lists:** `null` means the page doesn't say. An empty list means the page says there is no restriction, and it needs a quote.
+3. **Application language:** agents check the forms. Ian says every form so far has been in English.
+4. **School types:** two-year college means `associate`, four-year means `bachelor`, and vocational, trade or technical school means `trade_technical`.
+5. **New tags:** none for now. A `certificate` degree type is parked, because few scholarships need it. Until then, a certificate program is mentioned only in the text.
+6. **`merit` and `need_based`:** `merit` when winners are chosen on grades, achievements or judged work. `need_based` when need is required or counts in choosing winners. What counts as need comes from each sponsor's rules, never ours.
+7. **Background tags aren't hard limits.** Tag a group when the scholarship is for it or focuses on it.
+8. **SAT and grades:** `sat_min` is a total score from 400 to 1600. The new grades are `hs_freshman` and `hs_sophomore`.
+9. **Scholarships open to some states:** no new value. Use `texas` when Texas students qualify, because the site is for El Paso.
+10. **Long college lists:** `institutions_list_url` links to the sponsor's list. `eligible_institutions` names only the El Paso-area colleges confirmed on it. Look for more of those colleges.
+11. **Last year's rules** never fill this year's fields.
+12. **Two merges:** fields and checks first, then facts.
+13. **Opening months:** Ian changes the January statuses by hand. The validator warns when an upcoming entry's opening month arrives.
+14. **Validator gaps:** fix all four extra ones from the diagnosis.
+
 ## Still open
 
 See section 10 of [overview.md](overview.md).

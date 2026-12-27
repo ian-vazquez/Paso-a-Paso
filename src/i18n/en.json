@@ -61,9 +61,17 @@
     "trade_technical": "Trade or technical program"
   },
   "grade_levels": {
+    "hs_freshman": "High school freshman",
+    "hs_sophomore": "High school sophomore",
     "hs_junior": "High school junior",
     "hs_senior": "High school senior",
     "college": "College student"
+  },
+  "citizenship": {
+    "citizens_only": "U.S. citizens only",
+    "citizens_or_permanent_residents": "U.S. citizens or permanent residents only",
+    "not_required": "No citizenship requirement",
+    "other_rule": "Has its own citizenship or work rule. See the details."
   },
   "demographics": {
     "hispanic": "Hispanic or Latino",
@@ -106,11 +114,10 @@
     "recs_needed": "Recommendation letters: {count}",
     "fafsa_required": "FAFSA required",
     "accepts_tasfa": "Accepts TASFA",
-    "citizenship_required": "U.S. citizenship or residency required",
-    "no_citizenship_required": "No citizenship requirement",
     "interview": "Interview required",
     "renewable": "Renewable",
     "gpa_min": "Minimum GPA {gpa}",
+    "sat_min": "Minimum SAT {score}",
     "application_in_english": "The application itself is in English.",
     "summary_english_only": "This summary has not been translated yet, so it is shown in English.",
     "who": "Who it's for",
