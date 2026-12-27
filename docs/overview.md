@@ -21,9 +21,17 @@ Goal: 40 to 60 verified entries. This is never a quota, and a weak entry is neve
 | Programs | Things students apply to: summer college programs, internships, competitions, dual enrollment | Once about 10 verified entries exist |
 | Recommended | Entries from the other tabs that fit the student's quiz answers | Only after a student has taken the quiz |
 | My List | Entries the student saved | When saving ships |
+| Dates | Scholarship deadlines, opening dates and Paso a Paso workshops | When the Dates feature ships |
 
 - No empty or "coming soon" tabs.
 - Career information (salaries, job descriptions) is out of scope for now.
+
+### Dates
+- A list grouped by month, not a calendar grid.
+- If a sponsor gives only a month, show the month. Never guess a day.
+- Each workshop shows its date, time, place, who can come, a one or two sentence summary of what it's for, and a sign-up link if there is one. All of it is in English and Spanish.
+- Workshops get their own data file, `data/workshops.json`, not `data/scholarships.json`.
+- Past workshops hide automatically.
 
 ## 3. Cards
 
@@ -125,12 +133,13 @@ These are separate features. Keep them separate in the code and on the page.
    - Make `scripts/validate.py` reject a bare `https://`, `NaN` as a number, and an `id` that ends in a line break.
    - Fix the README field notes that give `null` or an empty list a different meaning. Question 3 in section 10 has the answer.
 2. **Cards and tab layout.**
-3. **Search and filters.**
-4. **Quiz and Recommended.** No account.
-5. **My List.** No account.
-6. **Programs.** Goes live once about 10 entries are verified.
-7. **Accounts.** Only if Ian decides to add them. See section 6.
-8. **AI help.** It may explain or answer questions. It never decides eligibility. See section 11.
+3. **Dates.** See section 2.
+4. **Search and filters.**
+5. **Quiz and Recommended.** No account.
+6. **My List.** No account.
+7. **Programs.** Goes live once about 10 entries are verified.
+8. **Accounts.** Only if Ian decides to add them. See section 6.
+9. **AI help.** It may explain or answer questions. It never decides eligibility. See section 11.
 
 Adding scholarships and programs runs alongside this in batches, once tags are locked.
 
@@ -164,6 +173,7 @@ README.md
 data/
   scholarships.json           the live data, edited directly
 + programs.json               the Programs tab, with its own schema
++ workshops.json              Paso a Paso workshops for the Dates tab (not built yet)
 research/
   candidates.json, rejected.md, v1-list.md, review/     kept as the audit trail
 + batches/<batch>/            one folder per batch; only report.md or evidence.md is committed
@@ -203,6 +213,13 @@ These were the tags task's open questions. They keep their numbers because other
 7. **Open to some states:** `texas` when Texas students qualify, even if other states do too.
 8. **A long list of allowed colleges:** link to it in `institutions_list_url`, and name only the El Paso-area colleges confirmed on it.
 
+### Answered (Ian, 2026-12-26)
+- A Dates tab lists scholarship deadlines, opening dates and Paso a Paso workshops, grouped by month. It is a list, not a grid.
+- If a sponsor gives only a month, the tab shows the month and never guesses a day.
+- Each workshop shows its date, time, place, who can come, a one or two sentence summary, and a sign-up link if there is one, in English and Spanish.
+- Workshops get their own data file, `data/workshops.json`, separate from `data/scholarships.json`. Past workshops hide automatically.
+- Dates is built right after cards and tab layout.
+
 ### Still open
 
 Settle in the cards and tabs feature. Nothing from the card rules in `docs/frontend-rules.md` counts as dropped until Ian decides:
@@ -220,6 +237,11 @@ Settle in the search and filters feature:
 16. Section 4 puts unstated facts in a separate "Not stated" group. `docs/frontend-rules.md` has no such group. How does it work for each filter?
 17. `docs/frontend-rules.md` hides `closed_reopens` entries until a toggle is turned on. Section 2 says the tab holds every current scholarship, and section 4 says filters start empty. Does the toggle stay?
 18. Is the citizenship filter called "citizenship not required" or "Doesn't require U.S. citizenship"?
+
+Settle in the Dates spec:
+
+19. How is a deadline stored when the sponsor gives only a month? `deadline` takes only a full date today. Opening dates have the reverse problem: `opens_month` can't hold an exact day. Either fix is a schema change.
+20. Do past scholarship deadlines hide automatically, as past workshops do?
 
 ## 11. AI help
 
