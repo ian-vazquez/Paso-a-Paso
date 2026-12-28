@@ -108,12 +108,15 @@ Also updated: `docs/schema.md`, `docs/evidence-rule.md`, `README.md` (field note
 
 ## 6. Part 2: contents
 
-1. Re-check UTEP, El Paso Community Foundation, FirstLight and Hispanic Scholarship Consortium in the same pass, since their 45 days are up or nearly up.
-2. Two agents check each entry. The second never sees the first one's results or our current values.
-3. Evidence goes in `research/batches/<batch>/evidence.md`: field, value, exact quote, link.
-4. Ian reads what agents can't: UTEP, El Paso Community Foundation and JFK.
-5. Ian gets one table of proposed tags and disagreements, plus three random entries to check by hand.
-6. Only approved values go into `data/scholarships.json`. Ian gives any new `last_verified` date.
+Done on December 27, 2026. This is how it was really checked. By Ian's decision, it reused the December 23 quotes instead of sending two agents to every entry.
+
+1. **Nine entries checked on December 23:** Burger King, Regions, Taco Bell, Amazon, APIA, Hagan, Equitable, Dr. Juan Andrade Jr. and Army ROTC. Claude looked for the December 23 quotes again on the live pages. APIA, Hagan and Army ROTC also got one new blind agent each. Regions blocked the check, so its quotes come from the December 23 report.
+2. **Three entries fully re-checked:** UTEP, FirstLight and Hispanic Scholarship Consortium. Two agents checked each one. The second never saw the first one's results or our current values. Ian approved the UTEP pages to use, and read the application form for the Loya deadline.
+3. **Two entries only Ian could read:** El Paso Community Foundation, behind a login, and JFK, which blocks agents.
+4. Evidence is in [evidence.md](../../../research/batches/tags-2026-12-26/evidence.md): field, value, exact quote, link. A script matched every linked quote word for word with a saved copy of its page, or with the December 23 report for Regions.
+5. Ian got one table of proposed tags and disagreements, plus three random entries to check by hand. Ian confirmed JFK and Regions, and did not check Army ROTC.
+6. Only approved values went into `data/scholarships.json`. Ian gave the new `last_verified` dates.
+7. Two fresh agents checked the Spanish of the four entries whose text changed.
 
 The expected result for each entry is in section 4 of `diagnosis.md`. It is a preview, not evidence.
 

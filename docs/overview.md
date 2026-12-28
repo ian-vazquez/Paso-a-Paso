@@ -96,6 +96,7 @@ These are separate features. Keep them separate in the code and on the page.
 ### When a page doesn't state something
 - `null` means the official page doesn't say. `false` means the page explicitly says no.
 - A filter must not treat `null` as a yes or a no. Show those entries in a separate "Not stated, check the official page" group.
+- A filter must never hide an entry because its `residency` is `null`. APIA, Dr. Juan Andrade Jr., Army ROTC and El Paso Community Foundation have no stated rule about where a student lives.
 - Exception: an entry with no stated minimum GPA stays in the normal results of the GPA filter, as `docs/frontend-rules.md` already says.
 
 ## 5. Data rules
@@ -125,10 +126,11 @@ These are separate features. Keep them separate in the code and on the page.
 ## 7. Build order
 
 0. **Repo setup.** Directory and `CLAUDE.md` changes in section 9.
-1. **Tags and data fields.** One task, since all of it changes the schema. Part 1 (the fields, checks and labels) is built. Part 2 (filling in the tags from official pages) is next. See `docs/features/tags-and-data-fields/spec.md`.
+1. **Tags and data fields.** One task, since all of it changes the schema. Built: Part 1 (the fields, checks and labels) and Part 2 (the tags, filled in from official pages). See `docs/features/tags-and-data-fields/spec.md`.
+   - Still waiting for their 2027 rules, expected in January 2027: FirstLight and Hispanic Scholarship Consortium.
    - Replace the yes/no `citizenship_required` field, which cannot say "citizens only."
    - Add a minimum SAT field, and freshman and sophomore grade levels.
-   - Lock the tag list, then fill in tags on existing entries from their official pages. Most are empty today.
+   - Lock the tag list, then fill in tags on existing entries from their official pages.
    - Make `scripts/check_i18n.py` fail when a tag has no label in either language file.
    - Make `scripts/validate.py` reject a bare `https://`, `NaN` as a number, and an `id` that ends in a line break.
    - Fix the README field notes that give `null` or an empty list a different meaning. Question 3 in section 10 has the answer.
