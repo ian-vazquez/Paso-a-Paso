@@ -114,6 +114,7 @@ Add an object to the array in `data/scholarships.json`:
   "deadline": null,
   "cycle_status": "unknown",
   "opens_month": null,
+  "opens_on": null,
   "categories": [],
   "grade_levels": null,
   "residency": null,
@@ -170,7 +171,8 @@ others use instead.
 | `amount_min` / `amount_max` | numbers, for sorting. Set both to `null` if the award varies |
 | `amount_display` | what a student reads, e.g. "Varies; up to $2,000". Free text |
 | `cycle_status` | `open`, `upcoming`, `closed_reopens`, `rolling`, `unknown` |
-| `opens_month` | month number 1–12 for when applications open; `null` if not stated |
+| `opens_month` | month number 1–12 for when applications open; `null` if not stated. An `upcoming` entry with neither this nor `opens_on` is hidden from the site |
+| `opens_on` | exact opening day, `YYYY-MM-DD`, only if the page gives one. It must be in `opens_month`. An `upcoming` entry opens by itself that day |
 | `categories` | at least one: `merit`, `need_based`, `first_gen`, `regional`, `demographic`, `field_specific` |
 | `grade_levels` | `hs_freshman`, `hs_sophomore`, `hs_junior`, `hs_senior`, `college`. A college freshman is `college` |
 | `residency` | one of `el_paso_county`, `specific_districts`, `specific_schools`, `texas`, `national`. `null` if the page sets no home rule. Use `texas` when Texas students qualify, even if other states do too |
@@ -218,7 +220,8 @@ human, not blockers:
 | `last_verified` older than 45 days | re-open the source page and re-date it |
 | deadline within 14 days | confirm it is still accurate before the next deploy |
 | 4+ requirement fields null | the entry could use more research, if the source supports it |
-| `opens_month was January…` | an `upcoming` entry may have opened. Check the page and update `cycle_status` |
+| `opens_month was January…` | an `upcoming` entry with no `opens_on` may have opened. Check the page and update `cycle_status` |
+| `hidden from the site…` | an `upcoming` entry isn't shown, because its expected month ended unconfirmed or it has no opening date. Check the page and update its dates or `cycle_status` |
 | `open` but the deadline has passed | change `cycle_status`; the site treats it as closed regardless |
 | placeholder example entry | the two `example-` entries must be deleted before launch |
 
@@ -256,7 +259,8 @@ data changes until Ian approves the report and gives a date. To check particular
 entries, add their ids: `/recheck id-one id-two`.
 
 To do it by hand instead (Ian only), work the "older than 45 days" warnings: open each source
-page, correct anything that changed, and re-date the entry. If a link is dead, fix or remove the entry —
+page, correct anything that changed, and re-date the entry. If an `upcoming` entry has only `opens_month`, its expected month has
+passed, and the page gives no new date, also clear `opens_month`, and the entry stays hidden. If a link is dead, fix or remove the entry —
 never leave a card pointing at a 404.
 
 ---
@@ -289,7 +293,9 @@ puts an English word in the middle of a Spanish page, where nobody notices until
 a student does.
 
 **Merging to `main` is a production deploy, so only Ian merges.** Ian also creates
-the branches, commits and pushes. Claude only suggests commit messages.
+the branches, commits and pushes. Claude only suggests commit messages. The one
+exception is the January and February 2027 opening check, described in the Git
+section of `CLAUDE.md`.
 
 Firebase project: `scholarship-site-fd70f`. The deploy credential lives in the
 GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_SCHOLARSHIP_SITE_FD70F`. It is

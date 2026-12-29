@@ -18,8 +18,8 @@
   "sections": {
     "open_now": "Abiertas ahora",
     "opening_soon": "Abren pronto",
-    "dates_not_posted": "Fechas aún no publicadas",
-    "open_now_empty": "No hay becas abiertas en este momento. Mira “Abren pronto” más abajo."
+    "open_now_empty": "No hay becas abiertas en este momento. Mira “Abren pronto” más abajo.",
+    "nothing_listed": "No hay becas abiertas en este momento. Vuelve pronto para ver si hay becas nuevas."
   },
   "a11y": {
     "skip_to_content": "Ir al contenido",
@@ -109,6 +109,7 @@
   "card": {
     "sponsor": "Ofrecida por",
     "amount": "Monto",
+    "opens_on": "Abre: {date}",
     "deadline": "Fecha límite",
     "last_verified": "Verificada por última vez",
     "source": "Fuente",

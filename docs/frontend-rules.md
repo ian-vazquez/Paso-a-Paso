@@ -14,12 +14,12 @@ If this file disagrees with [overview.md](overview.md), overview.md wins. The ex
   - "citizenship not required"
   - "accepts TASFA"
 - Sort: deadline soonest (default), amount highest
-- Default view shows `open`, `rolling`, and `upcoming`. A toggle also shows `closed_reopens`.
+- Default view shows `open`, `rolling`, and `upcoming`, except `upcoming` entries that are hidden (see "When an `upcoming` entry opens" in [schema.md](schema.md)). A toggle also shows `closed_reopens`.
 - Filter state may go in the URL query string (so links can be shared). It is never stored anywhere else.
 
 ## Result card must show
 
-Name, sponsor, amount display, deadline or cycle-status badge, category badges, key requirement indicators (essay, recs, FAFSA/TASFA, citizenship), summary, an "Application in English" note when `application_language` is `en` and the UI is in Spanish, **source link**, **"Last verified: [date]"**, and an apply button.
+Name, sponsor, amount display, deadline or cycle-status badge, exact opening date if it has one and hasn't opened yet, category badges, key requirement indicators (essay, recs, FAFSA/TASFA, citizenship), summary, an "Application in English" note when `application_language` is `en` and the UI is in Spanish, **source link**, **"Last verified: [date]"**, and an apply button.
 
 Facts we don't have are hidden on cards. There is no "Not listed" row. The one exception is a missing deadline: the card shows "Check the official page for dates."
 

@@ -178,3 +178,10 @@ Where this differs from section 7, this section wins. The spec has the exact rul
 | 12 | Two merges: fields and checks, then facts |
 | 13 | Yes, add the validator warning |
 | 14 | Yes, fix all four |
+
+## 9. Added December 27, 2026: opening dates
+
+- Closing is automatic, but opening isn't. The data holds only an opening month, so Hagan won't move to "Open now" on January 15, 2027 unless someone edits it.
+- If an "Opening soon" entry isn't updated, on February 1, 2027 the site lists it under January 2028.
+
+The rules that fix this are in section 9 of `spec.md`.

@@ -145,7 +145,8 @@ function fact(label, value, valueLang) {
   return [el('dt', { text: label }), dd];
 }
 
-export function renderCard(entry, headingLevel) {
+/** showOpeningDay is for "Opening soon" cards: once open, the day no longer matters. */
+export function renderCard(entry, headingLevel, { showOpeningDay = false } = {}) {
   const pageLang = getLang();
   const textLang = entryLang(entry);
   // Mark English blocks on a Spanish page so screen readers switch voice.
@@ -159,7 +160,13 @@ export function renderCard(entry, headingLevel) {
   const deadlineText = entry.deadline
     ? `${t('card.deadline')}: ${formatDate(entry.deadline)}`
     : t('card.check_dates');
-  card.append(el('p', { className: 'card__deadline', text: deadlineText }));
+  const dates = el('p', { className: 'card__deadline' });
+  // The opening day shares the deadline's band, on its own line above it.
+  if (showOpeningDay && entry.opens_on) {
+    dates.append(t('card.opens_on', { date: formatDate(entry.opens_on) }), el('br'));
+  }
+  dates.append(deadlineText);
+  card.append(dates);
 
   const renewable = entry.renewable == null ? '' : t(entry.renewable ? 'value.yes' : 'value.no');
   const facts = el('dl', { className: 'card__facts' }, [
@@ -241,11 +248,11 @@ export function renderCard(entry, headingLevel) {
  * Sections
  * ------------------------------------------------------------------ */
 
-/** "Open now": a flat list of cards, or a short message pointing below. */
-export function renderOpenNow(container, entries) {
+/** "Open now": a flat list of cards, or a short message (an i18n key) when empty. */
+export function renderOpenNow(container, entries, emptyMessage) {
   container.replaceChildren();
-  if (!entries.length) {
-    container.append(el('p', { className: 'empty', text: t('sections.open_now_empty') }));
+  if (emptyMessage) {
+    container.append(el('p', { className: 'empty', text: t(emptyMessage) }));
     return;
   }
   for (const entry of entries) container.append(renderCard(entry, 3));
@@ -259,9 +266,10 @@ export function renderOpeningSoon(container, groups) {
   container.replaceChildren();
   container.closest('section').hidden = groups.length === 0;
   for (const group of groups) {
-    const heading =
-      group.month == null ? t('sections.dates_not_posted') : formatMonth(group.month, group.year);
+    const heading = formatMonth(group.month, group.year);
     container.append(el('h3', { className: 'month-heading', text: heading }));
-    for (const entry of group.entries) container.append(renderCard(entry, 4));
+    for (const entry of group.entries) {
+      container.append(renderCard(entry, 4, { showOpeningDay: true }));
+    }
   }
 }

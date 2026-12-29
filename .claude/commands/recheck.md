@@ -81,6 +81,8 @@ For `application_language`, an agent that saw the form and noted the date has pr
 
 For text fields such as `summary` and `notes`, compare the facts, not the wording. Skip `id`, `translation_reviewed` and `last_verified`, which don't come from the page.
 
+If an `upcoming` entry has only `opens_month`, its expected month has passed, and the page gives no new date, list `opens_month` as a discrepancy and suggest `null`. The entry then stays hidden. Otherwise, a new `last_verified` date would bring it back under next year.
+
 Before listing a discrepancy, open the page again and confirm each quote is really there. If a quote isn't, say so in the report.
 
 If either agent couldn't read the pages it needed, the entry goes under "Couldn't check," even if the other agent could.

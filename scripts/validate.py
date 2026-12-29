@@ -103,6 +103,7 @@ ENTRY_FIELDS = [
     "deadline",
     "cycle_status",
     "opens_month",
+    "opens_on",
     "categories",
     "grade_levels",
     "residency",
@@ -381,11 +382,54 @@ def check_other_rule_text(report: Report, eid: str, requirements: dict) -> None:
         )
 
 
-def warn_if_should_have_opened(report: Report, eid: str, entry: dict, today: date) -> None:
-    """Nothing changes `upcoming` to `open` by itself, so remind Ian to look."""
-    month = entry.get("opens_month")
-    if entry.get("cycle_status") != "upcoming" or type(month) is not int or not 1 <= month <= 12:
+def check_opening_day(
+    report: Report, eid: str, opens_on: date | None, opens_month, deadline: date | None
+) -> None:
+    """The site opens an entry on this day by itself, so it must fit the other dates."""
+    if opens_on is None:
         return
+    # A wrong type is already reported by the opens_month check.
+    has_usable_month = opens_month is None or type(opens_month) is int
+    if has_usable_month and opens_month != opens_on.month:
+        shown = "null" if opens_month is None else opens_month
+        report.error(eid, f"opens_on: {opens_on} doesn't match opens_month ({shown})")
+    if deadline is not None and opens_on > deadline:
+        report.error(eid, f"opens_on: {opens_on} is after the deadline ({deadline})")
+
+
+def warn_if_opening_needs_a_look(
+    report: Report, eid: str, entry: dict, last_verified: date | None, today: date
+) -> None:
+    """
+    An upcoming entry with no exact day never opens by itself. Remind Ian to look
+    around its opening month, and warn for as long as the site hides it.
+    """
+    if entry.get("cycle_status") != "upcoming" or entry.get("opens_on") is not None:
+        return
+    month = entry.get("opens_month")
+    if month is None:
+        report.warn(
+            eid,
+            "hidden from the site: it is 'upcoming' with no opens_on or opens_month. "
+            "Add one when the official page gives a date, or update cycle_status.",
+        )
+        return
+    if type(month) is not int or not 1 <= month <= 12:
+        return  # already reported as an error
+
+    if last_verified is not None:
+        # The same rule as expectedOpening() in src/search.js: the first such
+        # month on or after the month the page was checked.
+        year = last_verified.year + (1 if month < last_verified.month else 0)
+        if (year, month) < (today.year, today.month):
+            report.warn(
+                eid,
+                f"hidden from the site: {calendar.month_name[month]} {year} ended and nobody "
+                "confirmed it opened. Check the page, then update opens_on, opens_month or "
+                "cycle_status.",
+            )
+            return
+
     months_since = (today.month - month) % 12  # 0 = this month; wraps across New Year
     if months_since <= OPENING_CHECK_MONTHS_AFTER:
         report.warn(
@@ -450,6 +494,8 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
     check_enum(report, eid, "cycle_status", cycle_status, CYCLE_STATUS)
     opens_month = entry.get("opens_month")
     check_int_or_null(report, eid, "opens_month", opens_month, minimum=1, maximum=12)
+    opens_on = parse_date(report, eid, "opens_on", entry.get("opens_on"), allow_null=True)
+    check_opening_day(report, eid, opens_on, opens_month, deadline)
 
     # --- who it is for ------------------------------------------------------
     check_enum_list(report, eid, "categories", entry.get("categories"), CATEGORIES, min_items=1)
@@ -566,9 +612,7 @@ def check_entry(report: Report, entry, index: int, today: date) -> str | None:
     # Missing timing facts: well-formed, but the one thing a student most needs.
     if cycle_status == "open" and deadline is None:
         report.warn(eid, "cycle_status is 'open' but deadline is null — students cannot tell how long they have")
-    if cycle_status == "upcoming" and opens_month is None:
-        report.warn(eid, "cycle_status is 'upcoming' but opens_month is null — students cannot tell when to come back")
-    warn_if_should_have_opened(report, eid, entry, today)
+    warn_if_opening_needs_a_look(report, eid, entry, last_verified, today)
 
     if deadline is not None:
         days_left = (deadline - today).days

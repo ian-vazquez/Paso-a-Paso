@@ -1,4 +1,4 @@
-# Schema (locked after Checkpoint 1, changed December 25, 2026)
+# Schema (locked after Checkpoint 1, changed December 25 and 27, 2026)
 
 Every entry in `data/scholarships.json` follows this shape. Every field must be present, even when its value is `null` or empty. "Yes" under Required means it must also have a value.
 
@@ -14,6 +14,7 @@ Every entry in `data/scholarships.json` follows this shape. Every field must be 
 | `deadline` | date | Can be `null` | `YYYY-MM-DD` | Last day to apply |
 | `cycle_status` | text | Yes | `open`, `upcoming`, `closed_reopens`, `rolling`, `unknown` | Where the scholarship is in its cycle |
 | `opens_month` | whole number | Can be `null` | 1 to 12 | Month applications open |
+| `opens_on` | date | Can be `null` | `YYYY-MM-DD`, in `opens_month` and not after `deadline` | Exact day applications open, only when the official page gives one |
 | `categories` | list | 1+ required | `merit`, `need_based`, `first_gen`, `regional`, `demographic`, `field_specific` | Kinds of scholarship |
 | `grade_levels` | list | Can be `null` or empty | `hs_freshman`, `hs_sophomore`, `hs_junior`, `hs_senior`, `college` | Who can apply, by grade. A college freshman is `college` |
 | `residency` | text | Can be `null` | `el_paso_county`, `specific_districts`, `specific_schools`, `texas`, `national` | Where a student must live or go to school. `texas` means Texas students qualify, even if other states do too. `national` needs a quote saying it is open across the U.S. |
@@ -62,6 +63,18 @@ For `grade_levels`, `degree_types`, `eligible_institutions`, `fields_of_study` a
 
 Cards show nothing for either one. Search and filters will need the difference.
 
+## When an `upcoming` entry opens
+
+| It has | What the site does |
+|---|---|
+| `opens_on` | Opens it by itself on that day, until its deadline passes |
+| Only `opens_month` | Never opens it by itself. A person confirms it opened and updates `cycle_status`. Hidden once its expected month ends |
+| Neither | Hides it |
+
+With only `opens_month`, the expected month is the first one with that number on or after the month of `last_verified`.
+
+A hidden entry stays in the data. It comes back once it gets a new date, a new month or an open status.
+
 ## Citizenship
 
 | Value | Meaning |
@@ -101,6 +114,7 @@ The last three must match in both directions, or the validator fails.
   "deadline": "2026-03-13",
   "cycle_status": "closed_reopens",
   "opens_month": null,
+  "opens_on": null,
   "categories": ["need_based", "regional"],
   "grade_levels": ["hs_senior"],
   "residency": "el_paso_county",
@@ -159,6 +173,7 @@ The search and filters feature, and the AI help pre-filter, both read these stru
 - An empty name in `districts`, `schools` or `eligible_institutions`
 - A number out of range: `gpa_min` outside 0 to 5, `sat_min` outside 400 to 1600, `opens_month` outside 1 to 12, or a negative amount or `recs_needed`
 - Bad date format (must be ISO `YYYY-MM-DD`), or a date that doesn't exist
+- `opens_on` in a different month from `opens_month`, or after `deadline`
 - `NaN` or `Infinity` as a number
 - URL not starting with `https://`, with no real site name (like `example.org`), or with spaces
 - `specific_districts` with no district named, or `specific_schools` with no school named
@@ -176,8 +191,8 @@ The search and filters feature, and the AI help pre-filter, both read these stru
 - `cycle_status: "open"` but `deadline` is in the past. A warning, not an error, so one entry nobody got around to updating cannot block an unrelated deploy (say, an urgent bug fix during workshop week). Search and filters owns the other half of this: the UI must treat an `open` entry whose deadline has passed as closed, so an expired entry is never shown as open.
 - `cycle_status: "upcoming"` but `deadline` is in the past
 - `cycle_status: "open"` but `deadline` is null
-- `cycle_status: "upcoming"` but `opens_month` is null
-- `cycle_status: "upcoming"` and `opens_month` is this month or one of the last two, so it may have opened. This only shows when the checks run, so it doesn't replace a calendar reminder
+- An `upcoming` entry the site hides, because its expected month ended or it has no `opens_on` or `opens_month`. This shows for as long as the entry is hidden
+- `cycle_status: "upcoming"`, `opens_on` is null, and `opens_month` is this month or one of the last two, so it may have opened. Not shown while the entry is hidden, because the warning above covers it. This only shows when the checks run, so it doesn't replace a calendar reminder
 - An `id` starting with `example-` (a leftover placeholder entry)
 
 Output should be human-readable, listing each problem with its entry `id`.

@@ -149,7 +149,7 @@ Adding scholarships and programs runs alongside this in batches, once tags are l
 
 - Each feature follows Ian's process: diagnosis note, spec, prompt, checkpoints, checks, sample review.
 - New features stop after each step. Data batches stop once per batch.
-- Ian does all git writes.
+- Ian does all git writes, except for the January and February 2027 opening check described in the Git section of `CLAUDE.md`.
 - **How to user test:** 2 or 3 students outside Ian's usual circle, ideally need-based seekers, plus a Spanish reader, ideally a parent. Watch them without explaining the site.
 - **Before a major launch:** an accessibility and speed check, and a short phone test list from Claude.
 - **Code freeze:** only bug fixes right before a workshop.
@@ -242,7 +242,7 @@ Settle in the search and filters feature:
 
 Settle in the Dates spec:
 
-19. How is a deadline stored when the sponsor gives only a month? `deadline` takes only a full date today. Opening dates have the reverse problem: `opens_month` can't hold an exact day. Either fix is a schema change.
+19. How is a deadline stored when the sponsor gives only a month? `deadline` takes only a full date today. Any fix is a schema change. The opening-date half was answered on December 27, 2026: `opens_on` holds an exact opening day.
 20. Do past scholarship deadlines hide automatically, as past workshops do?
 
 ## 11. AI help
