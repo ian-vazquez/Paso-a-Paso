@@ -13,6 +13,7 @@
     "deadline": "2026-12-15",
     "cycle_status": "closed_reopens",
     "opens_month": 10,
+    "opens_on": null,
     "categories": [
       "merit",
       "need_based"
@@ -74,6 +75,7 @@
     "deadline": "2026-12-31",
     "cycle_status": "open",
     "opens_month": 10,
+    "opens_on": null,
     "categories": [
       "merit"
     ],
@@ -131,6 +133,7 @@
     "deadline": "2027-01-05",
     "cycle_status": "open",
     "opens_month": 10,
+    "opens_on": null,
     "categories": [
       "merit",
       "need_based"
@@ -193,6 +196,7 @@
     "deadline": "2027-01-05",
     "cycle_status": "open",
     "opens_month": 11,
+    "opens_on": null,
     "categories": [
       "merit",
       "need_based",
@@ -256,6 +260,7 @@
     "deadline": "2027-01-15",
     "cycle_status": "open",
     "opens_month": 11,
+    "opens_on": null,
     "categories": [
       "need_based",
       "first_gen",
@@ -321,6 +326,7 @@
     "deadline": "2027-01-31",
     "cycle_status": "open",
     "opens_month": 10,
+    "opens_on": null,
     "categories": [
       "merit"
     ],
@@ -379,6 +385,7 @@
     "deadline": "2027-02-15",
     "cycle_status": "open",
     "opens_month": null,
+    "opens_on": null,
     "categories": [
       "regional"
     ],
@@ -433,6 +440,7 @@
     "deadline": null,
     "cycle_status": "upcoming",
     "opens_month": 1,
+    "opens_on": null,
     "categories": [
       "regional"
     ],
@@ -489,6 +497,7 @@
     "deadline": "2027-03-15",
     "cycle_status": "upcoming",
     "opens_month": 1,
+    "opens_on": "2027-01-15",
     "categories": [
       "merit",
       "need_based"
@@ -551,6 +560,7 @@
     "deadline": "2026-12-22",
     "cycle_status": "unknown",
     "opens_month": null,
+    "opens_on": null,
     "categories": [
       "need_based"
     ],
@@ -610,6 +620,7 @@
     "deadline": "2026-12-30",
     "cycle_status": "open",
     "opens_month": null,
+    "opens_on": null,
     "categories": [
       "need_based",
       "demographic"
@@ -673,6 +684,7 @@
     "deadline": "2027-01-11",
     "cycle_status": "open",
     "opens_month": null,
+    "opens_on": null,
     "categories": [
       "merit"
     ],
@@ -732,6 +744,7 @@
     "deadline": "2027-01-18",
     "cycle_status": "open",
     "opens_month": 6,
+    "opens_on": null,
     "categories": [
       "merit"
     ],
@@ -792,6 +805,7 @@
     "deadline": null,
     "cycle_status": "upcoming",
     "opens_month": 1,
+    "opens_on": null,
     "categories": [
       "demographic"
     ],

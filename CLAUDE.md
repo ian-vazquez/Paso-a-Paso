@@ -34,9 +34,11 @@ If two of these conflict, or Ian's chat request conflicts with one of them, stop
 - If the current branch is `main`, stop and tell Ian before editing anything.
 - Claude never runs `git add`, `commit`, `push`, or anything that changes history or deletes local work.
   - Exception: in `/recheck` step 1, Claude may delete leftover agent and progress files after Ian approves the exact list.
+  - Exception: the weekly January and February 2027 opening check, which runs in the cloud, may push a branch named `opening-<entry-id>` and open a pull request that updates that entry and adds its evidence. It never pushes to `main` and never merges. Ian reviews and merges.
 - Read-only `status`, `diff` and `log` are fine.
+- Claude is never an author, co-author or contributor. Commits, suggested commit messages and pull requests never include a Claude co-author line, a "Generated with Claude" line or a session link. Any commit made by the January and February check uses Ian's name and Ian's GitHub noreply email as both author and committer.
 - End each task with a suggested commit message per sub-feature.
-- Ian creates branches, commits, pushes and merges. Merging to `main` deploys the live site.
+- Ian creates branches, commits, pushes and merges, except for the opening check's branch and pull request (see the exception above). Merging to `main` deploys the live site.
 
 ## How to report
 
@@ -53,11 +55,11 @@ If two of these conflict, or Ian's chat request conflicts with one of them, stop
 - Never invent data, fill a gap with a plausible guess, or use general knowledge or memory as a source.
 - Never change data to make a check pass.
 - If an entry looks wrong (dead link, odd date), tell Ian. Don't fix it yourself.
-- Only Ian decides an entry is verified. Claude writes a `last_verified` date only after Ian approves that entry's evidence or a re-check report and gives the date in chat.
-- Drafts and their evidence stay in the batch folder until Ian approves them. Only then do they go into `data/scholarships.json`.
+- Only Ian decides an entry is verified. Claude writes a `last_verified` date only after Ian approves that entry's evidence or a re-check report and gives the date in chat. The January and February opening check may add `last_verified` to its pull request only after Ian gives the date in chat.
+- Drafts and their evidence stay in the batch folder until Ian approves them. Only then do they go into `data/scholarships.json`. The opening check under "Git" is an exception: its pull request holds both, and Ian approves by merging.
 - In `research/batches/`, only each batch's final `report.md` or `evidence.md` is committed. It must hold the quote and link behind every value added or changed, or say that the value rests on Ian's own reading. Git ignores raw agent files, progress files and drafts, so they stay on Ian's computer.
 - Each data batch's checkpoint reports the number of entries per category and per residency. If need-based or first-gen is thin compared with merit, say so.
-- During a re-check, report discrepancies first. Edit entries only after Ian approves.
+- During a re-check, report discrepancies first. Edit entries only after Ian approves, except in the opening check's pull request (see "Git").
 
 ## Checks
 

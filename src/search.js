@@ -31,7 +31,17 @@ export function deadlinePassed(entry, today) {
 }
 
 /**
+ * True for an upcoming entry from its exact opening day on. Entries with only
+ * an opening month never open by themselves: a person has to confirm it.
+ */
+function hasReachedOpeningDay(entry, today) {
+  return entry.cycle_status === 'upcoming' && entry.opens_on != null && entry.opens_on <= today;
+}
+
+/**
  * Is this entry open to apply to today?
+ *
+ * An `upcoming` entry with an exact opening day (opens_on) opens by itself.
  *
  * An `open` entry whose deadline has passed is treated as closed, even if
  * nobody has updated its cycle_status yet (docs/schema.md, the "open but
@@ -40,7 +50,8 @@ export function deadlinePassed(entry, today) {
  */
 export function isOpenNow(entry, today) {
   const status = entry.cycle_status;
-  return (status === 'open' || status === 'rolling') && !deadlinePassed(entry, today);
+  const isOpen = status === 'open' || status === 'rolling' || hasReachedOpeningDay(entry, today);
+  return isOpen && !deadlinePassed(entry, today);
 }
 
 /** Soonest deadline first. No deadline (e.g. rolling) goes last, then by name. */
@@ -58,44 +69,74 @@ export function openNow(entries, today) {
   return entries.filter((e) => isOpenNow(e, today)).sort(byDeadline);
 }
 
+/** A year and month as one number, so months can be compared across years. */
+function monthNumber({ year, month }) {
+  return year * 12 + month;
+}
+
 /**
- * The "Opening soon" section, grouped by the month each entry is expected to
- * open (`opens_month`).
+ * The year and month an upcoming entry should open, or null if the page gives
+ * neither a day nor a month.
  *
- * Returns [{ month, year, entries }], in calendar order starting from the
- * current month. A month earlier in the year than today's means next year
- * (in November, "1" is January of next year). Entries with no opens_month
- * form one last group with month and year set to null, so nothing is guessed.
+ * With only a month, the year is counted from last_verified, not from today:
+ * it is the first such month on or after the month the page was checked.
+ * Counting from today would move a missed January to the next January.
+ */
+export function expectedOpening(entry) {
+  if (entry.opens_on != null) {
+    const [year, month] = entry.opens_on.split('-').map(Number);
+    return { year, month };
+  }
+  if (entry.opens_month == null) return null;
+  const [checkedYear, checkedMonth] = entry.last_verified.split('-').map(Number);
+  const year = entry.opens_month < checkedMonth ? checkedYear + 1 : checkedYear;
+  return { year, month: entry.opens_month };
+}
+
+/**
+ * Does this entry belong in "Opening soon"?
+ *
+ * An upcoming entry is hidden from the whole site when its expected month has
+ * ended and nobody confirmed it opened, or when it has no opening day or month.
+ * It stays in the data and comes back once its data is updated. validate.py
+ * warns about every entry hidden this way, so keep the two in step.
+ */
+function isOpeningSoon(entry, today) {
+  if (entry.cycle_status !== 'upcoming' || deadlinePassed(entry, today)) return false;
+  if (hasReachedOpeningDay(entry, today)) return false; // it is in "Open now"
+  const expected = expectedOpening(entry);
+  if (!expected) return false;
+  const [year, month] = today.split('-').map(Number);
+  return monthNumber(expected) >= monthNumber({ year, month });
+}
+
+/**
+ * The "Opening soon" section, grouped by the month each entry should open.
+ * Returns [{ month, year, entries }], earliest month first.
  */
 export function openingSoon(entries, today) {
-  const [thisYear, thisMonth] = today.split('-').map(Number);
-
-  const upcoming = entries.filter(
-    (e) => e.cycle_status === 'upcoming' && !deadlinePassed(e, today)
-  );
-
-  const groups = new Map(); // key: months from now (0-11), or "none"
-  for (const entry of upcoming) {
-    const month = entry.opens_month;
-    const key = month == null ? 'none' : (month - thisMonth + 12) % 12;
-    if (!groups.has(key)) {
-      groups.set(key, {
-        month: month ?? null,
-        year: month == null ? null : thisYear + (month < thisMonth ? 1 : 0),
-        entries: [],
-      });
-    }
+  const groups = new Map(); // key: the month as one number
+  for (const entry of entries.filter((e) => isOpeningSoon(e, today))) {
+    const expected = expectedOpening(entry);
+    const key = monthNumber(expected);
+    if (!groups.has(key)) groups.set(key, { ...expected, entries: [] });
     groups.get(key).entries.push(entry);
   }
 
-  const keys = [...groups.keys()].sort((a, b) => {
-    if (a === 'none') return 1;
-    if (b === 'none') return -1;
-    return a - b;
-  });
+  const keys = [...groups.keys()].sort((a, b) => a - b);
   return keys.map((key) => {
     const group = groups.get(key);
     group.entries.sort(byDeadline);
     return group;
   });
+}
+
+/**
+ * Which message (an i18n key) "Open now" shows when it is empty, or null when
+ * it isn't. The page hides "Opening soon" when that is empty too, so only point
+ * there when it has something in it.
+ */
+export function openNowEmptyMessage(openEntries, openingSoonGroups) {
+  if (openEntries.length) return null;
+  return openingSoonGroups.length ? 'sections.open_now_empty' : 'sections.nothing_listed';
 }

@@ -60,6 +60,8 @@ Ian's answers for the tags and data fields feature. The exact rules are in its [
 
 - A later filter must never hide an entry because its `residency` is `null`. `null` means the page sets no rule about where a student lives, not that El Paso students are left out.
 - Deadline times are shown in El Paso time only, written "El Paso time" and "hora de El Paso." The sponsor's original time stays in the evidence.
+- Entries with an exact opening date, `opens_on`, open by themselves on that day. This replaces answer 13 of December 25 for those entries. Entries with only a month still need a person to confirm they opened.
+- An upcoming entry whose expected month ended without being confirmed is hidden from the site, and so is one with no opening date or month. It stays in the data and comes back once its data is updated. The validator warns for as long as it's hidden.
 
 ## Still open
 

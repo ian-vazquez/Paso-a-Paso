@@ -14,8 +14,8 @@
   "sections": {
     "open_now": "Open now",
     "opening_soon": "Opening soon",
-    "dates_not_posted": "Dates not posted yet",
-    "open_now_empty": "Nothing is open right now. See “Opening soon” below."
+    "open_now_empty": "Nothing is open right now. See “Opening soon” below.",
+    "nothing_listed": "Nothing is open right now. Check back soon."
   },
   "a11y": {
     "skip_to_content": "Skip to content",
@@ -105,6 +105,7 @@
   "card": {
     "sponsor": "Offered by",
     "amount": "Award",
+    "opens_on": "Opens: {date}",
     "deadline": "Deadline",
     "last_verified": "Last verified",
     "source": "Source",

@@ -10,7 +10,7 @@
 // styles.css is loaded by the <link> in index.html, not imported here, so the
 // page is styled before this module runs (no flash of unstyled content).
 import { resolveInitialLang, setLang, getLang } from './i18n.js';
-import { toISODate, openNow, openingSoon } from './search.js';
+import { toISODate, openNow, openingSoon, openNowEmptyMessage } from './search.js';
 import { renderOpenNow, renderOpeningSoon } from './render.js';
 import scholarships from '../data/scholarships.json';
 
@@ -32,12 +32,15 @@ function syncLangToggle() {
 
 /**
  * "Today" is the student's own calendar day, read on every render, so an
- * entry whose deadline has ended drops off on the next load with no data change.
+ * entry whose deadline has ended drops off, and one whose opening day has come
+ * moves to "Open now", on the next load with no data change.
  */
 function renderLists() {
   const today = toISODate(new Date());
-  renderOpenNow(document.getElementById('open-now-list'), openNow(scholarships, today));
-  renderOpeningSoon(document.getElementById('opening-soon-list'), openingSoon(scholarships, today));
+  const open = openNow(scholarships, today);
+  const soon = openingSoon(scholarships, today);
+  renderOpenNow(document.getElementById('open-now-list'), open, openNowEmptyMessage(open, soon));
+  renderOpeningSoon(document.getElementById('opening-soon-list'), soon);
 }
 
 /**

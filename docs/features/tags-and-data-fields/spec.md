@@ -145,3 +145,47 @@ Dr. Juan Andrade Jr. gets `hispanic` and the `demographic` category by Ian's dec
 3. Agents check the language of each application form. Ian says every form so far has been in English.
 4. Two parts: containers first, then contents.
 5. Parked: a `certificate` degree type. Too few scholarships need it now. Until then, a certificate program is mentioned only in the text.
+
+## 9. Added December 27, 2026: opening dates
+
+The problem is in section 9 of `diagnosis.md`.
+
+### The field
+`opens_on` is a `YYYY-MM-DD` date or `null`, right after `opens_month`, and required on every entry. It holds the exact opening day, only when the official page gives one.
+
+Hagan gets `2027-01-15`, from the quote "Application available January 15, 2027." in the [December 23 report](../../../research/batches/recheck-2026-12-23/report.md). Every other entry gets `null`.
+
+### How the site behaves
+The logic is in `src/search.js`, with no page code.
+
+**An upcoming entry with `opens_on`:**
+- From that day, by the student's own calendar, it counts as open until its deadline passes. It shows in "Open now" and not in "Opening soon."
+- Before that day, it stays in "Opening soon" under the month and year of `opens_on`, and its card shows the exact date.
+
+**An upcoming entry with only `opens_month`:**
+- It never opens by itself.
+- Its expected month is the first one with that number on or after the month of its `last_verified` date. Verified December 27, 2026 with month 1 means January 2027.
+- Through the end of that month, it stays under the month heading.
+- After that month ends, it is hidden: not shown anywhere on the site.
+
+**An upcoming entry with neither** is hidden too.
+
+**A hidden entry** stays in `data/scholarships.json`. It comes back by itself once its data has a new date, a new month or an open status. If a re-check finds the month has passed and the page gives no new date, `opens_month` is cleared and the entry stays hidden.
+
+Hiding these entries is Ian's decision of December 27, 2026. It replaces an earlier plan, never released, to list them as not confirmed. It also removes the "Dates not posted yet" group.
+
+### Text
+
+| Where | English | Spanish |
+|---|---|---|
+| Card, before the opening day | Opens: January 15, 2027 | Abre: 15 de enero de 2027 |
+| "Open now," when both sections are empty | Nothing is open right now. Check back soon. | No hay becas abiertas en este momento. Vuelve pronto para ver si hay becas nuevas. |
+
+When "Open now" is empty but "Opening soon" isn't, the page keeps its current message, which points to "Opening soon."
+
+The text is in `src/i18n/`, and the code fills in the date. The card uses its current styles, and the opening date shares the deadline's band.
+
+### Checks
+- **Error:** `opens_on` is missing, isn't a real date, doesn't match `opens_month`, or is after the deadline.
+- **Warning:** an entry is hidden, for as long as it's hidden.
+- The "may have opened" warning in section 4 is only for entries without `opens_on`, and the hidden warning replaces it once the entry is hidden.

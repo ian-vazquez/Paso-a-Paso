@@ -43,6 +43,7 @@ BASE_ENTRY = {
     "deadline": "2027-03-01",
     "cycle_status": "open",
     "opens_month": 9,
+    "opens_on": None,
     "categories": ["merit"],
     "grade_levels": ["hs_senior"],
     "residency": "el_paso_county",
@@ -153,21 +154,13 @@ class TestAmountRange(ValidateTestCase):
 
 
 class TestMissingTimingFacts(ValidateTestCase):
-    """Rule 3: open with no deadline, and upcoming with no opens_month, warn."""
+    """Rule 3: open with no deadline warns."""
 
     def test_open_without_deadline_warns(self):
         code, out = self.run_validator([entry(cycle_status="open", deadline=None)])
         self.assertEqual(code, 0, msg=out)
         self.assertClean(out)
         self.assertIn("cycle_status is 'open' but deadline is null", out)
-
-    def test_upcoming_without_opens_month_warns(self):
-        code, out = self.run_validator(
-            [entry(cycle_status="upcoming", opens_month=None, deadline=None)]
-        )
-        self.assertEqual(code, 0, msg=out)
-        self.assertClean(out)
-        self.assertIn("cycle_status is 'upcoming' but opens_month is null", out)
 
     def test_open_with_deadline_does_not_warn(self):
         code, out = self.run_validator([entry(cycle_status="open", deadline="2027-03-01")])
@@ -260,6 +253,7 @@ class TestNullAndEmptyLists(ValidateTestCase):
         "renewable",
         "deadline",
         "opens_month",
+        "opens_on",
         "grade_levels",
         "residency",
         "eligible_institutions",
@@ -474,32 +468,126 @@ class TestCategoriesMatchTags(ValidateTestCase):
         )
 
 
-class TestOpeningMonthReminder(ValidateTestCase):
-    """An upcoming entry warns in its opening month and the two months after it."""
+class TestOpeningWarnings(ValidateTestCase):
+    """Upcoming entries with no exact day: a reminder, then a warning while hidden."""
 
-    MESSAGE = "opens_month was January. Check whether it has opened, and update cycle_status."
+    REMINDER = "opens_month was January. Check whether it has opened, and update cycle_status."
+    HIDDEN = "hidden from the site"
+    JANUARY_ENDED = "hidden from the site: January 2027 ended and nobody confirmed it opened."
 
     def output_on(self, today, **overrides):
-        fields = {"cycle_status": "upcoming", "opens_month": 1, "deadline": None, **overrides}
+        fields = {
+            "cycle_status": "upcoming",
+            "opens_month": 1,
+            "deadline": None,
+            "last_verified": "2026-12-27",
+            **overrides,
+        }
         code, out = self.run_validator([entry(**fields)], today=today)
-        self.assertEqual(code, 0, msg=out)
+        self.assertEqual(code, 0, msg=out)  # a warning, never an error
+        self.assertClean(out)
         return out
 
-    def test_warns_this_month_and_two_after(self):
-        for today in ("2027-01-01", "2027-02-15", "2027-03-31"):
-            with self.subTest(today=today):
-                self.assertIn(self.MESSAGE, self.output_on(today))
+    def assertNoOpeningWarning(self, out):
+        self.assertNotIn("opens_month was", out)
+        self.assertNotIn(self.HIDDEN, out)
 
-    def test_silent_before_and_later(self):
-        for today in ("2026-12-31", "2027-04-01"):
-            with self.subTest(today=today):
-                self.assertNotIn("opens_month was", self.output_on(today))
+    def test_silent_before_the_month(self):
+        self.assertNoOpeningWarning(self.output_on("2026-12-31"))
 
-    def test_works_across_new_year(self):
-        self.assertIn("opens_month was December", self.output_on("2027-02-01", opens_month=12))
+    def test_reminder_during_the_month(self):
+        for today in ("2027-01-01", "2027-01-31"):
+            with self.subTest(today=today):
+                out = self.output_on(today)
+                self.assertIn(self.REMINDER, out)
+                self.assertNotIn(self.HIDDEN, out)
+
+    def test_hidden_warning_for_as_long_as_the_month_is_over(self):
+        for today in ("2027-02-01", "2027-04-01", "2028-01-15", "2029-06-01"):
+            with self.subTest(today=today):
+                out = self.output_on(today)
+                self.assertIn(self.JANUARY_ENDED, out)
+                self.assertNotIn("opens_month was", out)
+
+    def test_hidden_warning_across_new_year(self):
+        out = self.output_on("2027-01-01", opens_month=12)
+        self.assertIn("hidden from the site: December 2026 ended", out)
+
+    def test_hidden_warning_with_no_dates(self):
+        for today in ("2026-12-28", "2027-06-01"):
+            with self.subTest(today=today):
+                out = self.output_on(today, opens_month=None)
+                self.assertIn("hidden from the site: it is 'upcoming' with no opens_on", out)
+
+    def test_updating_a_hidden_entry_stops_the_warning(self):
+        updates = [
+            {"opens_month": 3, "opens_on": "2027-03-01"},
+            {"opens_month": 3},
+            {"cycle_status": "open"},
+        ]
+        for update in updates:
+            with self.subTest(update=update):
+                out = self.output_on("2027-02-05", last_verified="2027-02-05", **update)
+                self.assertNotIn(self.HIDDEN, out)
+
+    def test_reminder_when_a_missed_month_is_only_re_dated(self):
+        """The site then expects January 2028, so the reminder is the one sign of it."""
+        out = self.output_on("2027-02-05", last_verified="2027-02-05")
+        self.assertIn(self.REMINDER, out)
+        self.assertNotIn(self.HIDDEN, out)
 
     def test_only_for_upcoming_entries(self):
-        self.assertNotIn("opens_month was", self.output_on("2027-01-15", cycle_status="open"))
+        for status in ("open", "closed_reopens", "rolling", "unknown"):
+            for month in (1, None):
+                with self.subTest(status=status, month=month):
+                    out = self.output_on("2027-02-15", cycle_status=status, opens_month=month)
+                    self.assertNoOpeningWarning(out)
+
+    def test_silent_with_an_exact_opening_day(self):
+        for today in ("2027-01-01", "2027-01-15", "2027-02-15"):
+            with self.subTest(today=today):
+                self.assertNoOpeningWarning(self.output_on(today, opens_on="2027-01-15"))
+
+
+class TestOpeningDay(ValidateTestCase):
+    """opens_on must be present, real, in opens_month, and not after the deadline."""
+
+    def opening(self, opens_on, **overrides):
+        fields = {"cycle_status": "upcoming", "opens_month": 1, "deadline": "2027-03-15"}
+        return entry(**{**fields, "opens_on": opens_on, **overrides})
+
+    def test_a_matching_day_passes(self):
+        self.assertAccepted(self.opening("2027-01-15"))
+        self.assertAccepted(self.opening("2027-01-15", deadline=None))
+
+    def test_missing_field_fails(self):
+        bad = entry()
+        del bad["opens_on"]
+        self.assertRejected(bad, "opens_on: required field is missing")
+
+    def test_not_a_real_date_fails(self):
+        self.assertRejected(self.opening("2027-01-32"), "opens_on: '2027-01-32' is not a real calendar date")
+        for bad in ("January 15, 2027", "2027-1-15", "2027-01", 20270115, ""):
+            with self.subTest(bad=bad):
+                self.assertRejected(self.opening(bad), "opens_on: must be an ISO date")
+
+    def test_wrong_month_fails(self):
+        self.assertRejected(
+            self.opening("2027-02-15"), "opens_on: 2027-02-15 doesn't match opens_month (1)"
+        )
+        self.assertRejected(
+            self.opening("2027-01-15", opens_month=None),
+            "opens_on: 2027-01-15 doesn't match opens_month (null)",
+        )
+
+    def test_after_the_deadline_fails(self):
+        self.assertRejected(
+            self.opening("2027-01-15", deadline="2027-01-14"),
+            "opens_on: 2027-01-15 is after the deadline (2027-01-14)",
+        )
+
+    def test_on_the_deadline_day_passes(self):
+        self.assertAccepted(self.opening("2027-01-15", deadline="2027-01-15"))
 
 
 class TestMalformedFile(ValidateTestCase):
